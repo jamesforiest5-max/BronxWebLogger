@@ -1,0 +1,4491 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+local executor = identifyexecutor and identifyexecutor() or "Unknown Executor"
+ 
+local customTheme = {
+  TextColor = Color3.fromRGB(255, 255, 255),
+  Background = Color3.fromRGB(15, 15, 15),
+  Topbar = Color3.fromRGB(15, 15, 15),
+  Shadow = Color3.fromRGB(255, 255, 255),
+  NotificationBackground = Color3.fromRGB(77, 251, 16),
+  NotificationTextColor = Color3.fromRGB(255, 255, 255),
+  NotificationActionsBackground = Color3.fromRGB(77, 251, 16),
+  TabBackground = Color3.fromRGB(15, 15, 15),
+  TabStroke = Color3.fromRGB(15, 15, 15),
+  TabBackgroundSelected = Color3.fromRGB(15, 15, 15),
+  TabTextColor = Color3.fromRGB(149, 149, 149),
+  SelectedTabTextColor = Color3.fromRGB(255, 255, 255),
+  ElementBackground = Color3.fromRGB(15, 15, 15),
+  ElementBackgroundHover = Color3.fromRGB(15, 15, 15),
+  SecondaryElementBackground = Color3.fromRGB(15, 15, 15),
+  ElementStroke = Color3.fromRGB(77, 251, 16),
+  SecondaryElementStroke = Color3.fromRGB(77, 251, 16),
+  SliderBackground = Color3.fromRGB(255, 255, 255),
+  SliderProgress = Color3.fromRGB(77, 251, 16),
+  SliderStroke = Color3.fromRGB(77, 251, 16),
+  ToggleBackground = Color3.fromRGB(15, 15, 15),
+  ToggleEnabled = Color3.fromRGB(77, 251, 16),
+  ToggleDisabled = Color3.fromRGB(255, 255, 255),
+  ToggleEnabledStroke = Color3.fromRGB(77, 251, 16),
+  ToggleDisabledStroke = Color3.fromRGB(15, 15, 15),
+  ToggleEnabledOuterStroke = Color3.fromRGB(255, 255, 255),
+  ToggleDisabledOuterStroke = Color3.fromRGB(255, 255, 255),
+  DropdownSelected = Color3.fromRGB(15, 15, 15),
+  DropdownUnselected = Color3.fromRGB(15, 15, 15),
+  InputBackground = Color3.fromRGB(15, 15, 15),
+  InputStroke = Color3.fromRGB(77, 251, 16),
+}
+
+local Window = Rayfield:CreateWindow({
+   Name = "Certified Hub | Tha Bronx 3 | " .. executor,
+   Icon = nil,
+   LoadingTitle = "Loading...",
+   LoadingSubtitle = "By Certifiedumper",
+   Theme = customTheme,
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false,
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = "CertifiedHub",
+      FileName = "CertifiedHub"
+   },
+   Discord = {
+      Enabled = false,
+      Invite = "https://discord.gg/RGmDKYdRdc",
+      RememberJoins = true
+   },
+   KeySystem = true,
+   KeySettings = {
+      Title = "Certified Keys",
+      Subtitle = "Authentication Required",
+      Note = "Get your key at: https://discord.gg/RGmDKYdRdc",
+      FileName = "CertifiedHub",
+      SaveKey = true,
+      GrabKeyFromSite = false,
+      Key = {"CertifiedX9V2LQ7", "C3rtifiedA81NZP", "Certified7MK4XJ2", "Cert1fiedQW93LV", "CertifiedZ8T5N1K", "CepTifiedR72MXQ", "CertifiedL4V9PK8", "Certif13dXN57QA", "CertifiedB2K8WZM", "CertifiedP7Q4LXF", "C3rtifiedV91MXT", "CertifiedH8N2QKL", "CertiFiedX4Z7MP", "CertifiedT6W9NQA","C3rt1fiedL82KXV", "CertifiedM5Q7ZLP", "Certif1edR9VX2K","CertifiedK4N8TXQ","C3rtifiedP71WLZ","CertifiedVQ8X5NM"},
+      Theme = customTheme
+   }
+})
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local LocalPlayer = player
+
+v12 = 0
+v13 = 35
+ 
+function teleport(x, y, z)
+ 
+    local seat
+    local targetPosition = Vector3.new(-1487.578369140625, 251.75901794433594, -408.8100891113281)
+    for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+        if obj:IsA("Seat") and (obj.Position - targetPosition).Magnitude < 1 then
+            seat = obj
+            break
+        end
+    end
+    if not seat then
+        for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+            if obj:IsA("Seat") then
+                seat = obj
+                break
+            end
+        end
+    end
+ 
+    if seat and game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart") and game.Players.LocalPlayer.Character:FindFirstChild("Humanoid") then
+        local rootPart = game.Players.LocalPlayer.Character.HumanoidRootPart
+        local humanoid = game.Players.LocalPlayer.Character.Humanoid
+        local originalPosition = seat.CFrame
+ 
+        seat.CFrame = rootPart.CFrame
+        task.wait(2.6)
+        seat:Sit(humanoid)
+        task.wait(2.6)
+        seat.CFrame = CFrame.new(x, y - 1, z)
+        task.wait(0.6)
+        humanoid.Sit = false
+        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        task.wait(0.000000000000000000000000001)
+        seat.CFrame = CFrame.new(originalPosition.X, originalPosition.Y - 100, originalPosition.Z)
+    end
+ 
+    wait(0.5)
+end
+
+local MainTab = Window:CreateTab("Main", "bolt")
+local MainSection = MainTab:CreateSection("Gun Dupe")
+
+ 
+MainTab:CreateToggle({
+    Name = "⚡ Auto Dupe",
+    Callback = function()
+        pcall(function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/jamesforiest5-max/AutoToolDupe/refs/heads/main/CertiAuto"))()
+        end)
+    end
+})
+
+local NormDupeToggle
+
+NormDupeToggle = MainTab:CreateToggle({
+    Name = "⚡ Norm Dupe",
+    CurrentValue = false,
+    Flag = "NormDupe",
+
+    Callback = function(Value)
+        if Value then
+            pcall(function()
+                loadstring(game:HttpGet("https://pastefy.app/D7oclHQ0/raw"))()
+            end)
+
+            task.wait(0.1)
+
+            NormDupeToggle:Set(false)
+        end
+    end
+})
+
+local AutoGEnabled = false
+
+local Players = game:GetService("Players")
+local VirtualInputManager = game:GetService("VirtualInputManager")
+local LocalPlayer = Players.LocalPlayer
+
+local BLOCKED_TOOLS = {
+    ["Phone"] = true,
+    ["Fist"] = true,
+}
+
+local function PressG()
+    pcall(function()
+        VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.G, false, game)
+        task.wait(0.05)
+        VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.G, false, game)
+    end)
+end
+
+local function GetValidTools()
+    local Backpack = LocalPlayer:FindFirstChild("Backpack")
+    if not Backpack then
+        return {}
+    end
+
+    local Tools = {}
+
+    for _, Tool in ipairs(Backpack:GetChildren()) do
+        if Tool:IsA("Tool") and not BLOCKED_TOOLS[Tool.Name] then
+            table.insert(Tools, Tool)
+        end
+    end
+
+    return Tools
+end
+
+local function EquipTool(Tool)
+    local Character = LocalPlayer.Character
+    if not Character then
+        return false
+    end
+
+    local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+    if not Humanoid then
+        return false
+    end
+
+    Humanoid:UnequipTools()
+    task.wait(0.15)
+
+    if Tool and Tool.Parent == LocalPlayer.Backpack then
+        Humanoid:EquipTool(Tool)
+        task.wait(0.25)
+        return true
+    end
+
+    return false
+end
+
+MainTab:CreateToggle({
+    Name = "⚡ Auto Drop",
+    CurrentValue = false,
+    Flag = "AutoGCycleTools",
+
+    Callback = function(Value)
+        AutoGEnabled = Value
+
+        if Value then
+            task.spawn(function()
+                while AutoGEnabled do
+                    local Tools = GetValidTools()
+
+                    for _, Tool in ipairs(Tools) do
+                        if not AutoGEnabled then
+                            break
+                        end
+
+                        if EquipTool(Tool) then
+                            local StartTime = tick()
+
+                            -- Stay on each tool for 2 seconds
+                            while AutoGEnabled and (tick() - StartTime) < 2 do
+                                PressG()
+                                task.wait(0.25)
+                            end
+                        end
+                    end
+
+                    task.wait(0.25)
+                end
+            end)
+        end
+    end
+})
+
+local MainSection1 = MainTab:CreateSection("Money Vulnerability")
+ 
+MainTab:CreateParagraph({
+    Title = "Infinite Money Guide",
+    Content = "Buy The Ice Fruitz Items, Cook The Recipes, And Fully Fill The Ice Fruit Cup. Once Filled, Unequip All Items, Then Activate Infinite Money."
+
+})
+ 
+-- Teleport
+function teleport(x, y, z)
+ 
+    local seat
+    local targetPosition = Vector3.new(-1487.578369140625, 251.75901794433594, -408.8100891113281)
+ 
+    for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+        if obj:IsA("Seat") and (obj.Position - targetPosition).Magnitude < 1 then
+            seat = obj
+            break
+        end
+    end
+ 
+    if not seat then
+        for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+            if obj:IsA("Seat") then
+                seat = obj
+                break
+            end
+        end
+    end
+ 
+    local character = player.Character
+    local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+    local humanoid = character and character:FindFirstChild("Humanoid")
+ 
+    if seat and rootPart and humanoid then
+        local originalPosition = seat.CFrame
+ 
+        seat.CFrame = rootPart.CFrame
+        task.wait(0.5)
+        seat:Sit(humanoid)
+        task.wait(0.5)
+        seat.CFrame = CFrame.new(x, y - 1, z)
+        task.wait(0.23)
+        humanoid.Sit = false
+        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        task.wait(0.000000000000001)
+        seat.CFrame = CFrame.new(originalPosition.X, originalPosition.Y - 100, originalPosition.Z)
+    end
+ 
+    task.wait(0.5)
+end
+ 
+-- Check if player has Ice-Fruit Cupz
+function checkSell()
+    local backpack = player:WaitForChild("Backpack")
+    return backpack:FindFirstChild("Ice-Fruit Cupz") ~= nil
+end
+ 
+-- Button Callback
+MainTab:CreateButton({
+    Name = "💰 Infinite Money",
+    Callback = function()
+        local character = player.Character or player.CharacterAdded:Wait()
+        local hrp = character:FindFirstChild("HumanoidRootPart")
+ 
+        if not (character and hrp) then return end
+ 
+        if not checkSell() then
+            Rayfield:Notify({
+                Title = "Error",
+                Content = "You Dont Have A Ice-Fruit Cup!",
+                Duration = 5,
+                Image = "cooking-pot",
+            })
+            return
+        end
+ 
+        -- Save original position
+        local originalCFrame = hrp.CFrame
+ 
+        -- Find sell prompt
+        local sellPart = workspace:FindFirstChild("IceFruit Sell")
+        local sellPrompt = sellPart and sellPart:FindFirstChild("ProximityPrompt")
+        if not (sellPart and sellPrompt) then return end
+ 
+        -- Equip item
+        player.Character.Humanoid:EquipTool(player.Backpack:FindFirstChild("Ice-Fruit Cupz"))
+ 
+        teleport(sellPart.Position.X, sellPart.Position.Y, sellPart.Position.Z)
+ 
+        task.wait(0.2)
+ 
+        -- Spam sell prompt
+        for _ = 1, 2000 do
+            pcall(function()
+                fireproximityprompt(sellPrompt, 0)
+            end)
+        end
+ 
+        task.wait(1)
+ 
+        -- Teleport back and remove blackout
+        teleport(originalCFrame.Position.X, originalCFrame.Position.Y, originalCFrame.Position.Z)
+ 
+        Rayfield:Notify({
+            Title = "Success!",
+            Content = "You've Recieved The Max Money",
+            Duration = 5,
+            Image = "circle-dollar-sign",
+        })
+    end
+})
+ 
+ 
+ 
+local SharedStorage = game.ReplicatedStorage
+ 
+local function InvokeServer(Remote, ...)
+    return Remote:InvokeServer(...)
+end
+ 
+local function FindItem(Item)
+    return game.Players.LocalPlayer.Backpack:FindFirstChild(Item) or game.Players.LocalPlayer.Character:FindFirstChild(Item)
+end
+ 
+local function AutoBuySupplies()
+    local Items = {
+        "Ice-Fruit Bag",
+        "Ice-Fruit Cupz",
+        "FijiWater",
+        "FreshWater",
+    }
+ 
+    for _, item in ipairs(Items) do
+        local ItemStock = SharedStorage.ExoticStock:FindFirstChild(item)
+        if not ItemStock or ItemStock.Value == 0 then
+            warn("Item out of stock:", item)
+            return false
+        end
+    end
+ 
+    for _, item in ipairs(Items) do
+        InvokeServer(SharedStorage.ExoticShopRemote, item)
+        task.wait(0.1)
+    end
+ 
+    for _, item in ipairs(Items) do
+        if not FindItem(item) then
+            warn("Failed to acquire:", item)
+            return false
+        end
+    end
+ 
+    return true
+end
+ 
+MainTab:CreateButton({
+    Name = "🍵 Buy Ice Fruitz Items",
+    Callback = function()
+        local success = AutoBuySupplies()
+        if success then
+            Rayfield:Notify({
+                Title = "AutoBuy",
+                Content = "Ice Fruitz Items Purchase Successful!",
+                Duration = 5,
+                Image = "cooking-pot",
+            })
+        else
+            Rayfield:Notify({
+                Title = "AutoBuy",
+                Content = "Items Outta Stock!",
+                Duration = 5,
+                Image = "cooking-pot",
+            })
+        end
+    end,
+})
+ 
+local MainSection = MainTab:CreateSection("Plug Transit")
+ 
+local function teleport(x, y, z)
+ 
+    local seat
+    local targetPosition = Vector3.new(-1487.578, 251.759, -408.810)
+ 
+    for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+        if obj:IsA("Seat") and (obj.Position - targetPosition).Magnitude < 1 then
+            seat = obj
+            break
+        end
+    end
+ 
+    if not seat then
+        for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+            if obj:IsA("Seat") then
+                seat = obj
+                break
+            end
+        end
+    end
+ 
+    local character = player.Character
+    local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+    local humanoid = character and character:FindFirstChild("Humanoid")
+ 
+    if seat and rootPart and humanoid then
+        local originalPosition = seat.CFrame
+ 
+        seat.CFrame = rootPart.CFrame
+        task.wait(0.1)
+        seat:Sit(humanoid)
+        task.wait(0.1)
+        seat.CFrame = CFrame.new(x, y - 1, z)
+        task.wait(0.1)
+        humanoid.Sit = false
+        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        task.wait(0.01)
+        seat.CFrame = CFrame.new(originalPosition.X, originalPosition.Y - 100, originalPosition.Z)
+    end
+end
+ 
+MainTab:CreateButton({
+    Name = "🍵 Cook Location",
+    Callback = function()
+        teleport(-735.8, 260.2, -923.1)
+    end,
+})
+ 
+function teleport(x, y, z)
+ 
+    local seat
+    local targetPosition = Vector3.new(-1487.578369140625, 251.75901794433594, -408.8100891113281)
+ 
+    for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+        if obj:IsA("Seat") and (obj.Position - targetPosition).Magnitude < 1 then
+            seat = obj
+            break
+        end
+    end
+ 
+    if not seat then
+        for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+            if obj:IsA("Seat") then
+                seat = obj
+                break
+            end
+        end
+    end
+ 
+    local player = game.Players.LocalPlayer
+    local character = player.Character
+    local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+    local humanoid = character and character:FindFirstChild("Humanoid")
+ 
+    if seat and rootPart and humanoid then
+        local originalPosition = seat.CFrame
+ 
+        seat.CFrame = rootPart.CFrame
+        task.wait(0.6)
+        seat:Sit(humanoid)
+        task.wait(0.6)
+        seat.CFrame = CFrame.new(x, y - 1, z)
+        task.wait(0.6)
+        humanoid.Sit = false
+        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        task.wait(1e-27)
+        seat.CFrame = CFrame.new(originalPosition.X, originalPosition.Y - 100, originalPosition.Z)
+    end
+end
+ 
+MainTab:CreateButton({
+    Name = "💵 Money Laundering",
+    Callback = function()
+        teleport(-710.9, 241.9, -587.2)
+    end,
+})
+ 
+function teleportBypass(x, y, z)
+    local player = game.Players.LocalPlayer
+    local char = player.Character or player.CharacterAdded:Wait()
+    local root = char:FindFirstChild("HumanoidRootPart")
+    local humanoid = char:FindFirstChild("Humanoid")
+    if not root or not humanoid then return end
+ 
+    local seat
+    local targetPosition = Vector3.new(-1487.578369140625, 251.75901794433594, -408.8100891113281)
+ 
+    for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+        if obj:IsA("Seat") and (obj.Position - targetPosition).Magnitude < 1 then
+            seat = obj
+            break
+        end
+    end
+    if not seat then
+        for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+            if obj:IsA("Seat") then
+                seat = obj
+                break
+            end
+        end
+    end
+ 
+    if seat then
+        local originalCFrame = seat.CFrame
+        seat.CFrame = root.CFrame
+        task.wait(0.6)
+        seat:Sit(humanoid)
+        task.wait(0.6)
+        seat.CFrame = CFrame.new(x, y - 1, z)
+        task.wait(0.6)
+        humanoid.Sit = false
+        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        task.wait(1e-27)
+        seat.CFrame = CFrame.new(originalCFrame.X, originalCFrame.Y - 100, originalCFrame.Z)
+    end
+end
+ 
+function placeToolInSafe()
+    local player = game.Players.LocalPlayer
+    local tool = player.Character and player.Character:FindFirstChildOfClass("Tool")
+    if not tool then
+        Rayfield:Notify({
+            Title = "Error",
+            Content = "No tool equipped!",
+            Duration = 5,
+            Image = 4483345998,
+        })
+        return
+    end
+ 
+    local backpackRemote = game.ReplicatedStorage:FindFirstChild("BackpackRemote")
+    local inventory = game.ReplicatedStorage:FindFirstChild("Inventory")
+    local safe = workspace["1# Map"]["2 Crosswalks"].Safes:FindFirstChild("Safe")
+    if not backpackRemote or not inventory or not safe then return end
+ 
+    local originalCFrame = player.Character:FindFirstChild("HumanoidRootPart").CFrame
+    local safePart = safe:FindFirstChildWhichIsA("BasePart")
+    if not safePart then return end
+ 
+    player.Character:FindFirstChildOfClass("Humanoid"):UnequipTools()
+ 
+    teleportBypass(safePart.Position.X, safePart.Position.Y, safePart.Position.Z)
+    task.wait(1)
+ 
+    task.spawn(function()
+        backpackRemote:InvokeServer("Store", tool.Name)
+    end)
+    task.spawn(function()
+        inventory:FireServer("Change", tool.Name, "Backpack", safe)
+    end)
+ 
+    wait(2)
+ 
+    teleportBypass(originalCFrame.X, originalCFrame.Y, originalCFrame.Z)
+ 
+    Rayfield:Notify({
+        Title = "Success",
+        Content = "This Is In Development!",
+        Duration = 5,
+        Image = 4483345998,
+    })
+end
+ 
+MainTab:CreateButton({
+   Name = "🏧 ATM Deposit",
+    Callback = function()
+        teleport(-224.2, 283.8, -1201.2)
+    end,
+})
+ 
+MainTab:CreateToggle({
+    Name = "📺 Open Black Market",
+    CurrentValue = false,
+    Flag = "OpenBlackMarket",
+
+    Callback = function(Value)
+        local player = game:GetService("Players").LocalPlayer
+        local playerGui = player:WaitForChild("PlayerGui")
+
+        local marketGui = playerGui:FindFirstChild("Bronx Market 2")
+
+        if marketGui then
+            if marketGui:IsA("ScreenGui") then
+                marketGui.Enabled = Value
+            elseif marketGui:IsA("GuiObject") then
+                marketGui.Visible = Value
+            end
+        end
+    end,
+})
+
+MainTab:CreateSection("Teleports")
+ 
+local teleportLocations = {
+    {Name = "BlackMarket💰", Position = Vector3.new(-392.9, 334.3, -555.1)},
+    {Name = "Safe House🏠", Position = Vector3.new(18056.5, -131.3, -357.1)},
+    {Name = "Backpacks🎒", Position = Vector3.new(-704.5, 253.9, -688.7)},
+    {Name = "Laundromat🧽", Position = Vector3.new(-990.0, 253.9, -693.0)},
+    {Name = "CookPots🍵", Position = Vector3.new(-939.3, 341.4, -516.2)},
+    {Name = "Car Dealership🚗", Position = Vector3.new(-404.2, 253.4, -1240.4)},
+    {Name = "Bank🏦", Position = Vector3.new(-225.7, 283.8, -1200.9)},
+    {Name = "Hospital🏥", Position = Vector3.new(-1591.4, 254.3, 19.4)},
+    {Name = "Walgreens🏪", Position = Vector3.new(-358.2, 254.5, -395.2)},
+    {Name = "Gunstore 1🔫", Position = Vector3.new(92978.3, 122098.5, 17231.7)},
+    {Name = "Gunstore 2🔫", Position = Vector3.new(66198.0, 123615.9, 5749.6)},
+    {Name = "Gunstore 3🔫", Position = Vector3.new(72423.5, 128855.8, -1079.5)},
+    {Name = "Gunstore 4🔫", Position = Vector3.new(60814.6, 87609.3, -351.3)},
+    {Name = "Trailer Park🚐", Position = Vector3.new(-1443.0, 256.1, 2192.7)},
+    {Name = "Studios🎧", Position = Vector3.new(93427.9, 14484.9, 563.3)},
+    {Name = "PawnShop♻️", Position = Vector3.new(-1049.9, 253.7, -810.4)},
+    {Name = "DripStore👕", Position = Vector3.new(67462.6, 10489.2, 548.4)},
+    {Name = "Ice Box💎", Position = Vector3.new(-210.4, 284.0, -1169.8)},
+    {Name = "Penthouse🏡", Position = Vector3.new(-162.4, 397.1, -590.3)},
+    {Name = "Mansion🏡", Position = Vector3.new(-793.5, 270.7, 1415.7)},
+    {Name = "Exotic Dealer🏚️", Position = Vector3.new(-1522.2, 274.2, -983.5)},
+    {Name = "Police Department👮‍♂️", Position = Vector3.new(-1423.2, 255.1, -3193.9)},
+}
+ 
+-- Teleport function with seat bypass
+function teleport(x, y, z)
+    local seat
+    local targetPosition = Vector3.new(-1487.578369140625, 251.75901794433594, -408.8100891113281)
+ 
+    for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+        if obj:IsA("Seat") and (obj.Position - targetPosition).Magnitude < 1 then
+            seat = obj
+            break
+        end
+    end
+ 
+    if not seat then
+        for _, obj in pairs(workspace["1# Map"].RandomStuff:GetDescendants()) do
+            if obj:IsA("Seat") then
+                seat = obj
+                break
+            end
+        end
+    end
+ 
+    local player = game.Players.LocalPlayer
+    if seat and player.Character and player.Character:FindFirstChild("HumanoidRootPart") and player.Character:FindFirstChild("Humanoid") then
+        local rootPart = player.Character.HumanoidRootPart
+        local humanoid = player.Character.Humanoid
+        local originalPosition = seat.CFrame
+ 
+        seat.CFrame = rootPart.CFrame
+        task.wait(0.6)
+        seat:Sit(humanoid)
+        task.wait(0.6)
+        seat.CFrame = CFrame.new(x, y - 1, z)
+        task.wait(0.6)
+        humanoid.Sit = false
+        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        task.wait(0.000000000000000000000000001)
+        seat.CFrame = CFrame.new(originalPosition.X, originalPosition.Y - 100, originalPosition.Z)
+    end
+end
+ 
+ 
+local selectedTeleport = teleportLocations[1]
+ 
+local locationNames = {}
+for _, location in ipairs(teleportLocations) do
+    table.insert(locationNames, location.Name)
+end
+ 
+MainTab:CreateDropdown({
+    Name = "Teleports",
+    Options = locationNames,
+    CurrentOption = {locationNames[1]},
+    MultipleOptions = false,
+    Flag = "TeleportDropdown",
+    Callback = function(Options)
+        for _, location in ipairs(teleportLocations) do
+            if location.Name == Options[1] then
+                selectedTeleport = location
+                break
+            end
+        end
+    end
+})
+ 
+MainTab:CreateButton({
+    Name = "Teleport To Location",
+    Callback = function()
+        if selectedTeleport then
+            teleport(selectedTeleport.Position.X, selectedTeleport.Position.Y, selectedTeleport.Position.Z)
+        end
+    end
+})
+
+local MainSection1 = MainTab:CreateSection("QuickShop")
+
+MainTab:CreateToggle({
+    Name = "Open ExoticShop",
+    CurrentValue = false,
+    Flag = "ThaShop",
+
+    Callback = function(Value)
+        local gui = game.Players.LocalPlayer.PlayerGui:FindFirstChild("ThaShop")
+        if gui and gui:IsA("ScreenGui") then
+            gui.Enabled = Value
+        end
+    end,
+})
+
+MainTab:CreateToggle({
+    Name = "Open GunShop",
+    CurrentValue = false,
+    Flag = "FifthShop",
+
+    Callback = function(Value)
+        local gui = game.Players.LocalPlayer.PlayerGui:FindFirstChild("5TH SHOP")
+
+        if gui then
+            if gui:IsA("ScreenGui") then
+                gui.Enabled = Value
+            elseif gui:IsA("GuiObject") then
+                gui.Visible = Value
+            end
+        end
+    end,
+})
+
+MainTab:CreateToggle({
+    Name = "Open Clothing",
+    CurrentValue = false,
+    Flag = "BronxClothing",
+
+    Callback = function(Value)
+        local gui = game.Players.LocalPlayer.PlayerGui:FindFirstChild("Bronx CLOTHING")
+
+        if gui then
+            if gui:IsA("ScreenGui") then
+                gui.Enabled = Value
+            elseif gui:IsA("GuiObject") then
+                gui.Visible = Value
+            end
+        end
+    end,
+})
+
+MainTab:CreateToggle({
+    Name = "Trunk Storage",
+    CurrentValue = false,
+    Flag = "TrunkStorage",
+
+    Callback = function(Value)
+        local playerGui = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+        local gui = playerGui:FindFirstChild("TRUNK STORAGE")
+
+        if not gui then
+            warn("TRUNK STORAGE not found")
+            return
+        end
+
+        if gui:IsA("ScreenGui") then
+            gui.Enabled = Value
+        end
+
+        for _, v in ipairs(gui:GetDescendants()) do
+            if v:IsA("Frame") or v:IsA("ScrollingFrame") or v:IsA("TextButton") or v:IsA("ImageButton") then
+                v.Visible = Value
+            end
+        end
+    end,
+})
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local camera = Workspace.CurrentCamera
+
+Config = Config or {}
+Config.FlyEnabled = false
+Config.FlySpeed = 5
+
+local flyEnabled = false
+local swimMethod = false
+local speedConnection = nil
+local CFloop = nil
+
+local function handleSpeed()
+    if not swimMethod then return end
+
+    local character = player.Character
+    if not character or not character.Parent then return end
+
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    local hrp = character:FindFirstChild("HumanoidRootPart")
+
+    if not humanoid or not hrp or humanoid.Health <= 0 then return end
+
+    humanoid:ChangeState(0)
+
+    if flyEnabled then
+        hrp.RotVelocity = Vector3.new(0, 0, 0)
+        return
+    end
+
+    local moveDir = humanoid.MoveDirection
+
+    if moveDir.Magnitude > 0 then
+        local worldMoveVec = Vector3.new(moveDir.X, 0, moveDir.Z).Unit * 800
+
+        if worldMoveVec.Magnitude == worldMoveVec.Magnitude then
+            hrp.Velocity = Vector3.new(worldMoveVec.X, hrp.Velocity.Y, worldMoveVec.Z)
+        end
+    else
+        hrp.Velocity = Vector3.new(0, hrp.Velocity.Y, 0)
+    end
+
+    hrp.RotVelocity = Vector3.new(0, 0, 0)
+end
+
+local function onCharacterAdded(char)
+    if speedConnection then
+        speedConnection:Disconnect()
+        speedConnection = nil
+    end
+
+    local success = pcall(function()
+        char:WaitForChild("Humanoid", 5)
+        char:WaitForChild("HumanoidRootPart", 5)
+    end)
+
+    if not success then return end
+
+    speedConnection = RunService.Stepped:Connect(function()
+        local ok = pcall(handleSpeed)
+
+        if not ok and speedConnection then
+            speedConnection:Disconnect()
+            speedConnection = nil
+        end
+    end)
+end
+
+if player.Character then
+    onCharacterAdded(player.Character)
+end
+
+player.CharacterAdded:Connect(onCharacterAdded)
+
+local function StartFly()
+    if flyEnabled then return end
+
+    flyEnabled = true
+    swimMethod = true
+
+    task.wait(0.2)
+
+    local character = player.Character or player.CharacterAdded:Wait()
+    if not character then return end
+
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    local head = character:FindFirstChild("Head")
+
+    if not humanoid or not head then return end
+
+    humanoid.PlatformStand = true
+    head.Anchored = true
+
+    if CFloop then
+        CFloop:Disconnect()
+    end
+
+    CFloop = RunService.Heartbeat:Connect(function(deltaTime)
+        if not flyEnabled or not character or not character.Parent then
+            if CFloop then
+                CFloop:Disconnect()
+                CFloop = nil
+            end
+            return
+        end
+
+        camera = Workspace.CurrentCamera
+
+        local moveDir = humanoid.MoveDirection
+        local speed = 5 * deltaTime * 100
+
+        local camCF = camera.CFrame
+        local _, yRot, _ = camCF:ToOrientation()
+        local uprightRot = CFrame.Angles(0, yRot, 0)
+
+        local flatCamCF = CFrame.new(camCF.Position) * uprightRot
+        local localInput = flatCamCF:VectorToObjectSpace(moveDir * speed)
+        local worldMovement = camCF:VectorToWorldSpace(localInput)
+
+        head.CFrame = CFrame.new(head.Position + worldMovement) * uprightRot
+        camera.CameraSubject = head
+    end)
+end
+
+local function StopFly()
+    if not flyEnabled then return end
+
+    flyEnabled = false
+    swimMethod = false
+
+    if CFloop then
+        CFloop:Disconnect()
+        CFloop = nil
+    end
+
+    local character = player.Character
+
+    if character then
+        local humanoid = character:FindFirstChildOfClass("Humanoid")
+        local head = character:FindFirstChild("Head")
+
+        if humanoid then
+            humanoid.PlatformStand = false
+            humanoid:ChangeState(Enum.HumanoidStateType.Running)
+            Workspace.CurrentCamera.CameraSubject = humanoid
+        end
+
+        if head then
+            head.Anchored = false
+        end
+    end
+end
+
+MainTab:CreateSection("Movement")
+
+MainTab:CreateToggle({
+    Name = "Enable Fly",
+    CurrentValue = false,
+    Flag = "MainFlyEnabled",
+
+    Callback = function(state)
+        Config.FlyEnabled = state
+
+        if state then
+            StartFly()
+        else
+            StopFly()
+        end
+    end,
+})
+
+--// WALKSPEED NO SLIDER
+
+local speed = 150
+local boostMultiplier = 2
+local enhancedWalk = false
+
+local character
+local humanoid
+local humanoidRootPart
+local bodyGyro
+local movementConnection
+local freezeConnection
+local animationTrack
+
+local animation = Instance.new("Animation")
+animation.AnimationId = "rbxassetid://78828590676720"
+
+getgenv().SwimMethod = false
+
+task.spawn(function()
+    while task.wait() do
+        if enhancedWalk then
+            getgenv().SwimMethod = true
+
+            if humanoid then
+                humanoid:ChangeState(Enum.HumanoidStateType.FallingDown)
+            end
+        end
+    end
+end)
+
+local function updateCharacterRefs()
+    character = player.Character or player.CharacterAdded:Wait()
+    humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+    humanoid = character:WaitForChild("Humanoid")
+end
+
+local function cleanup()
+    if movementConnection then
+        movementConnection:Disconnect()
+        movementConnection = nil
+    end
+
+    if freezeConnection then
+        freezeConnection:Disconnect()
+        freezeConnection = nil
+    end
+
+    if bodyGyro then
+        bodyGyro:Destroy()
+        bodyGyro = nil
+    end
+
+    if animationTrack then
+        animationTrack:Stop()
+        animationTrack = nil
+    end
+end
+
+local function setupMovement()
+    bodyGyro = Instance.new("BodyGyro")
+    bodyGyro.MaxTorque = Vector3.new(math.huge, math.huge, math.huge)
+    bodyGyro.P = 50000
+    bodyGyro.D = 1000
+    bodyGyro.CFrame = humanoidRootPart.CFrame
+    bodyGyro.Parent = humanoidRootPart
+
+    movementConnection = RunService.RenderStepped:Connect(function()
+        if not enhancedWalk then return end
+
+        local cam = workspace.CurrentCamera
+        local dir = Vector3.zero
+        local usingKeys = false
+
+        if UserInputService:IsKeyDown(Enum.KeyCode.W) then
+            dir += Vector3.new(cam.CFrame.LookVector.X, 0, cam.CFrame.LookVector.Z)
+            usingKeys = true
+        end
+
+        if UserInputService:IsKeyDown(Enum.KeyCode.S) then
+            dir -= Vector3.new(cam.CFrame.LookVector.X, 0, cam.CFrame.LookVector.Z)
+            usingKeys = true
+        end
+
+        if UserInputService:IsKeyDown(Enum.KeyCode.A) then
+            dir -= cam.CFrame.RightVector
+            usingKeys = true
+        end
+
+        if UserInputService:IsKeyDown(Enum.KeyCode.D) then
+            dir += cam.CFrame.RightVector
+            usingKeys = true
+        end
+
+        if not usingKeys then
+            local md = humanoid.MoveDirection
+            dir = Vector3.new(md.X, 0, md.Z)
+        end
+
+        local moveSpeed = speed
+
+        if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) then
+            moveSpeed = moveSpeed * boostMultiplier
+        end
+
+        if dir.Magnitude > 0 then
+            dir = dir.Unit * moveSpeed
+        end
+
+        local currentY = humanoidRootPart.AssemblyLinearVelocity.Y
+        local groundedY = math.clamp(currentY, -100, -2)
+
+        humanoidRootPart.AssemblyLinearVelocity = Vector3.new(dir.X, groundedY, dir.Z)
+        humanoidRootPart.RotVelocity = Vector3.zero
+        humanoidRootPart.AssemblyAngularVelocity = Vector3.zero
+
+        if dir.Magnitude > 0 then
+            local look = dir.Unit
+
+            bodyGyro.CFrame = CFrame.new(
+                humanoidRootPart.Position,
+                humanoidRootPart.Position + Vector3.new(look.X, 0, look.Z)
+            )
+
+            if animationTrack and not animationTrack.IsPlaying then
+                animationTrack:Play()
+            end
+        else
+            if animationTrack and animationTrack.IsPlaying then
+                animationTrack:Stop()
+            end
+        end
+    end)
+end
+
+local function startEnhancedWalk()
+    enhancedWalk = true
+    updateCharacterRefs()
+    cleanup()
+
+    humanoidRootPart.AssemblyLinearVelocity = Vector3.zero
+    getgenv().SwimMethod = true
+
+    freezeConnection = RunService.RenderStepped:Connect(function()
+        if enhancedWalk and humanoidRootPart then
+            getgenv().SwimMethod = true
+            humanoidRootPart.AssemblyLinearVelocity = Vector3.zero
+        end
+    end)
+
+    local animator = humanoid:FindFirstChildWhichIsA("Animator") or Instance.new("Animator", humanoid)
+
+    animationTrack = animator:LoadAnimation(animation)
+    animationTrack.Looped = true
+
+    task.delay(2, function()
+        if freezeConnection then
+            freezeConnection:Disconnect()
+            freezeConnection = nil
+        end
+
+        if enhancedWalk then
+            setupMovement()
+        end
+    end)
+end
+
+local function stopEnhancedWalk()
+    enhancedWalk = false
+    cleanup()
+    getgenv().SwimMethod = false
+end
+
+player.CharacterAdded:Connect(function()
+    task.wait(1)
+    updateCharacterRefs()
+
+    if enhancedWalk then
+        startEnhancedWalk()
+    end
+end)
+
+MainTab:CreateToggle({
+    Name = "Enable WalkSpeed",
+    CurrentValue = false,
+    Flag = "MainWalkSpeedToggle",
+
+    Callback = function(state)
+        if state then
+            startEnhancedWalk()
+        else
+            stopEnhancedWalk()
+        end
+    end,
+})
+
+PlayerTab = Window:CreateTab("Player", "circle-user-round")
+PlayerTab:CreateSection("Player Teleport")
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local SelectedPlayer = nil
+
+-- Get player list
+local function GetPlayers()
+	local list = {}
+
+	for _, player in ipairs(Players:GetPlayers()) do
+		if player ~= LocalPlayer then
+			table.insert(list, player.Name)
+		end
+	end
+
+	return list
+end
+
+-- Dropdown
+local MainDropdown = PlayerTab:CreateDropdown({
+	Name = "Select Player",
+	Options = GetPlayers(),
+	CurrentOption = {},
+	MultipleOptions = false,
+	Flag = "PlayerDropdown",
+
+	Callback = function(Options)
+		SelectedPlayer = Options[1]
+	end,
+})
+
+-- Refresh player list
+local function RefreshPlayers()
+	local newList = GetPlayers()
+
+	if MainDropdown.Refresh then
+		MainDropdown:Refresh(newList, true)
+	end
+
+	SelectedPlayer = nil
+end
+
+-- Seat Teleport
+local function SeatTeleportToPlayer(targetPlayer)
+	if not targetPlayer then return end
+
+	local char = LocalPlayer.Character
+	local targetChar = targetPlayer.Character
+
+	if not char or not targetChar then return end
+
+	local humanoid = char:FindFirstChildOfClass("Humanoid")
+	local root = char:FindFirstChild("HumanoidRootPart")
+	local targetRoot = targetChar:FindFirstChild("HumanoidRootPart")
+
+	if not humanoid or not root or not targetRoot then return end
+
+	-- Find any seat
+	local seat = nil
+
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		if obj:IsA("Seat") or obj:IsA("VehicleSeat") then
+			seat = obj
+			break
+		end
+	end
+
+	-- 5 studs in front of target
+	local targetPos = targetRoot.Position + (targetRoot.CFrame.LookVector * 5)
+
+	if seat then
+		root.CFrame = seat.CFrame + Vector3.new(0, 2, 0)
+
+		task.wait(0.5)
+
+		humanoid.Sit = true
+
+		task.wait(0.5)
+
+		root.CFrame = CFrame.new(
+			targetPos,
+			targetRoot.Position
+		)
+
+		task.wait(0.5)
+
+		humanoid.Sit = false
+	else
+		root.CFrame = CFrame.new(
+			targetPos,
+			targetRoot.Position
+		)
+	end
+end
+
+-- Teleport button
+PlayerTab:CreateButton({
+	Name = "Teleport To Player",
+
+	Callback = function()
+		if not SelectedPlayer then
+			warn("No player selected")
+			return
+		end
+
+		local target = Players:FindFirstChild(SelectedPlayer)
+
+		if target then
+			SeatTeleportToPlayer(target)
+		else
+			warn("Player not found")
+			RefreshPlayers()
+		end
+	end,
+})
+
+-- Auto refresh player list
+Players.PlayerAdded:Connect(function()
+	task.wait(1)
+	RefreshPlayers()
+end)
+
+Players.PlayerRemoving:Connect(function()
+	task.wait(1)
+	RefreshPlayers()
+end)
+
+local PlayersSection = PlayerTab:CreateSection("Spectate")
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+local Camera = workspace.CurrentCamera
+
+local playerList = {}
+local SelectedPlayer = nil
+local SpectateRunning = false
+local SpectateConnection = nil
+
+local function GetPlayerList()
+	local list = {}
+
+	for _, player in ipairs(Players:GetPlayers()) do
+		if player ~= LocalPlayer then
+			table.insert(list, player.Name)
+		end
+	end
+
+	return list
+end
+
+local TeleportDropdown = PlayerTab:CreateDropdown({
+	Name = "Select Player",
+	Options = GetPlayerList(),
+	CurrentOption = {},
+	MultipleOptions = false,
+	Flag = "PlayerDropdown",
+
+	Callback = function(Options)
+		SelectedPlayer = Options[1]
+	end,
+})
+
+local function RefreshPlayerList()
+	playerList = GetPlayerList()
+
+	if TeleportDropdown.Refresh then
+		TeleportDropdown:Refresh(playerList, true)
+	elseif TeleportDropdown.Set then
+		TeleportDropdown:Set(playerList)
+	end
+
+	if SelectedPlayer and not Players:FindFirstChild(SelectedPlayer) then
+		SelectedPlayer = nil
+	end
+end
+
+local function SetCameraBack()
+	if LocalPlayer.Character then
+		local myHumanoid = LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid")
+		if myHumanoid then
+			Camera.CameraSubject = myHumanoid
+		end
+	end
+end
+
+local function StartSpectate()
+	if SpectateConnection then
+		SpectateConnection:Disconnect()
+		SpectateConnection = nil
+	end
+
+	SpectateConnection = RunService.RenderStepped:Connect(function()
+		if not SpectateRunning then return end
+		if not SelectedPlayer then return end
+
+		local TargetPlayer = Players:FindFirstChild(SelectedPlayer)
+
+		if TargetPlayer and TargetPlayer.Character then
+			local humanoid = TargetPlayer.Character:FindFirstChildWhichIsA("Humanoid")
+			local root = TargetPlayer.Character:FindFirstChild("HumanoidRootPart")
+
+			if humanoid then
+				Camera.CameraSubject = humanoid
+			elseif root then
+				Camera.CameraSubject = root
+			end
+		end
+	end)
+end
+
+PlayerTab:CreateToggle({
+	Name = "Spectate Selected Player",
+	CurrentValue = false,
+	Flag = "SpectateToggle",
+
+	Callback = function(Value)
+		SpectateRunning = Value
+
+		if Value then
+			StartSpectate()
+		else
+			if SpectateConnection then
+				SpectateConnection:Disconnect()
+				SpectateConnection = nil
+			end
+
+			SetCameraBack()
+		end
+	end,
+})
+
+Players.PlayerAdded:Connect(function()
+	task.wait(0.5)
+	RefreshPlayerList()
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	task.wait(0.5)
+
+	if SelectedPlayer == player.Name then
+		SelectedPlayer = nil
+		SpectateRunning = false
+
+		if SpectateConnection then
+			SpectateConnection:Disconnect()
+			SpectateConnection = nil
+		end
+
+		SetCameraBack()
+	end
+
+	RefreshPlayerList()
+end)
+
+LocalPlayer.CharacterAdded:Connect(function()
+	task.wait(1)
+
+	if not SpectateRunning then
+		SetCameraBack()
+	end
+end)
+ 
+PlayerTab:CreateSection("Spy")
+
+PlayerTab:CreateButton({
+    Name = "View Inventory",
+    Callback = function()
+        if SelectedPlayer then
+            local TargetPlayer = Players:FindFirstChild(SelectedPlayer)
+            if TargetPlayer and TargetPlayer:FindFirstChild("Backpack") then
+                local inventory = TargetPlayer.Backpack:GetChildren()
+                if #inventory > 0 then
+                    local itemNames = {}
+                    for _, item in ipairs(inventory) do
+                        table.insert(itemNames, item.Name)
+                    end
+                    Rayfield:Notify({
+                        Title = "Inventory",
+                        Content = SelectedPlayer .. "'s items: " .. table.concat(itemNames, ", "),
+                        Duration = 6,
+                    })
+                else
+                    Rayfield:Notify({
+                        Title = "Inventory",
+                        Content = SelectedPlayer .. " has no items in their backpack.",
+                        Duration = 4,
+                    })
+                end
+            else
+                Rayfield:Notify({
+                    Title = "Error",
+                    Content = "Couldn't access backpack of " .. SelectedPlayer,
+                    Duration = 4,
+                })
+            end
+        else
+            Rayfield:Notify({
+                Title = "No Player Selected",
+                Content = "Please select a player first.",
+                Duration = 3,
+            })
+        end
+    end,
+})
+ 
+PlayerTab:CreateButton({
+    Name = "View Safe Data",
+    Callback = function()
+        if SelectedPlayer then
+            local TargetPlayer = Players:FindFirstChild(SelectedPlayer)
+            if TargetPlayer and TargetPlayer:FindFirstChild("InvData") then
+                local inv = TargetPlayer.InvData:GetChildren()
+                if #inv > 0 then
+                    local itemList = {}
+                    for _, item in ipairs(inv) do
+                        table.insert(itemList, item.Name)
+                    end
+                    Rayfield:Notify({
+                        Title = "Safe Items",
+                        Content = SelectedPlayer .. " has: " .. table.concat(itemList, ", "),
+                        Duration = 6,
+                    })
+                else
+                    Rayfield:Notify({
+                        Title = "Safe Empty",
+                        Content = SelectedPlayer .. " has no items in their safe.",
+                        Duration = 4,
+                    })
+                end
+            else
+                Rayfield:Notify({
+                    Title = "Error",
+                    Content = "Could not access safe for " .. SelectedPlayer,
+                    Duration = 4,
+                })
+            end
+        else
+            Rayfield:Notify({
+                Title = "No Player Selected",
+                Content = "Please select a player first.",
+                Duration = 3,
+            })
+        end
+    end,
+})
+
+PlayerTab:CreateButton({
+    Name = "View Wallet Data",
+    Callback = function()
+        if SelectedPlayer then
+            local TargetPlayer = Players:FindFirstChild(SelectedPlayer)
+            if TargetPlayer and TargetPlayer:FindFirstChild("stored") and TargetPlayer.stored:FindFirstChild("Money") then
+                local amount = TargetPlayer.stored.Money.Value
+                Rayfield:Notify({
+                    Title = "Wallet",
+                    Content = SelectedPlayer .. " has $" .. tostring(amount),
+                    Duration = 5,
+                })
+            else
+                Rayfield:Notify({
+                    Title = "Error",
+                    Content = "Could not find money for " .. SelectedPlayer,
+                    Duration = 4,
+                })
+            end
+        else
+            Rayfield:Notify({
+                Title = "No Player Selected",
+                Content = "Please select a player first.",
+                Duration = 3,
+            })
+        end
+    end,
+})
+ 
+PlayerTab:CreateButton({
+    Name = "View Bank Data",
+    Callback = function()
+        if SelectedPlayer then
+            local TargetPlayer = Players:FindFirstChild(SelectedPlayer)
+            if TargetPlayer and TargetPlayer:FindFirstChild("stored") and TargetPlayer.stored:FindFirstChild("Bank") then
+                local bank = TargetPlayer.stored.Bank.Value
+                Rayfield:Notify({
+                    Title = "Bank",
+                    Content = SelectedPlayer .. " has $" .. tostring(bank) .. " in their bank.",
+                    Duration = 5,
+                })
+            else
+                Rayfield:Notify({
+                    Title = "Error",
+                    Content = "Could not find bank info for " .. SelectedPlayer,
+                    Duration = 4,
+                })
+            end
+        else
+            Rayfield:Notify({
+                Title = "No Player Selected",
+                Content = "Please select a player first.",
+                Duration = 3,
+            })
+        end
+    end,
+})
+
+local PlayerSection = PlayerTab:CreateSection("Powers")
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local LocalPlayer = Players.LocalPlayer
+local NoclipEnabled = false
+local NoclipConnection
+
+PlayerTab:CreateToggle({
+	Name = "Noclip",
+	CurrentValue = false,
+	Flag = "Noclip",
+
+	Callback = function(Value)
+		NoclipEnabled = Value
+
+		if Value then
+			NoclipConnection = RunService.Stepped:Connect(function()
+				local Character = LocalPlayer.Character
+
+				if Character then
+					for _, Part in ipairs(Character:GetDescendants()) do
+						if Part:IsA("BasePart") then
+							Part.CanCollide = false
+						end
+					end
+				end
+			end)
+		else
+			if NoclipConnection then
+				NoclipConnection:Disconnect()
+				NoclipConnection = nil
+			end
+
+			local Character = LocalPlayer.Character
+
+			if Character then
+				for _, Part in ipairs(Character:GetDescendants()) do
+					if Part:IsA("BasePart") then
+						Part.CanCollide = true
+					end
+				end
+			end
+		end
+	end,
+})
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local JumpBoostEnabled = false
+local JumpPowerAmount = 100
+
+PlayerTab:CreateToggle({
+	Name = "Jump Boost",
+	CurrentValue = false,
+	Flag = "JumpBoost",
+
+	Callback = function(Value)
+		JumpBoostEnabled = Value
+
+		local Character = LocalPlayer.Character
+		local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+
+		if Humanoid then
+			Humanoid.UseJumpPower = true
+			Humanoid.JumpPower = Value and JumpPowerAmount or 50
+		end
+	end,
+})
+
+PlayerTab:CreateToggle({
+	Name = "Anti Fall Damage",
+	CurrentValue = false,
+	Flag = "AntiFallDamage",
+
+	Callback = function(Value)
+		if Value then
+			local character = game.Players.LocalPlayer.Character
+				or game.Players.LocalPlayer.CharacterAdded:Wait()
+
+			local fallDamage = character:FindFirstChild("FallDamageRagdoll")
+
+			if fallDamage then
+				fallDamage:Destroy()
+			end
+		end
+	end,
+})
+
+local PlayerSection = PlayerTab:CreateSection("In Game")
+
+PlayerTab:CreateToggle({
+    Name = "Instant Interact",
+    Default = false,
+    Callback = function(Value)
+        local Workspace = game:GetService("Workspace")
+        local function updateProximityPrompts()
+            for i, v in ipairs(Workspace:GetDescendants()) do
+                if v.ClassName == "ProximityPrompt" then
+                    v.HoldDuration = Value and 0 or 2
+                end
+            end
+        end
+        updateProximityPrompts()
+        Workspace.DescendantAdded:Connect(function(descendant)
+            if descendant.ClassName == "ProximityPrompt" then
+                descendant.HoldDuration = Value and 0 or 2
+            end
+        end)
+    end,
+})
+
+local AntiSleepEnabled = false
+PlayerTab:CreateToggle({
+    Name = "Infinite Sleep",
+    CurrentValue = false,
+    Callback = function(Value)
+        AntiSleepEnabled = Value
+        if Value then
+            task.spawn(function()
+                while AntiSleepEnabled do
+                    task.wait(1)
+                    local player = game.Players.LocalPlayer
+                    if player and player:FindFirstChild("PlayerGui") then
+                        local sleepGui = player.PlayerGui:FindFirstChild("SleepGui")
+                        if sleepGui then
+                            local sleepScript = sleepGui:FindFirstChild("Frame") 
+                                and sleepGui.Frame:FindFirstChild("sleep") 
+                                and sleepGui.Frame.sleep:FindFirstChild("SleepBar") 
+                                and sleepGui.Frame.sleep.SleepBar:FindFirstChild("sleepScript")
+                            if sleepScript then
+                                sleepScript.Disabled = true
+                            end
+                        end
+                    end
+                end
+            end)
+        end
+    end
+})
+ 
+local AntiHungerEnabled = false
+PlayerTab:CreateToggle({
+    Name = "Infinite Hunger",
+    CurrentValue = false,
+    Callback = function(Value)
+        AntiHungerEnabled = Value
+        if Value then
+            task.spawn(function()
+                while AntiHungerEnabled do
+                    task.wait(1)
+                    local player = game.Players.LocalPlayer
+                    if player and player:FindFirstChild("PlayerGui") then
+                        local hungerGui = player.PlayerGui:FindFirstChild("Hunger")
+                        if hungerGui then
+                            local hungerScript = hungerGui:FindFirstChild("Frame") 
+                                and hungerGui.Frame:FindFirstChild("Frame") 
+                                and hungerGui.Frame.Frame:FindFirstChild("Frame") 
+                                and hungerGui.Frame.Frame.Frame:FindFirstChild("HungerBarScript")
+                            if hungerScript then
+                                hungerScript.Disabled = true
+                            end
+                        end
+                    end
+                end
+            end)
+        end
+    end
+})
+ 
+local AntiStaminaEnabled = false
+PlayerTab:CreateToggle({
+    Name = "Infinite Stamina",
+    CurrentValue = false,
+    Callback = function(Value)
+        AntiStaminaEnabled = Value
+        if Value then
+            task.spawn(function()
+                while AntiStaminaEnabled do
+                    task.wait(1)
+                    local player = game.Players.LocalPlayer
+                    if player and player:FindFirstChild("PlayerGui") then
+                        local staminaScript = player.PlayerGui:FindFirstChild("Run") 
+                            and player.PlayerGui.Run:FindFirstChild("Frame") 
+                            and player.PlayerGui.Run.Frame:FindFirstChild("Frame") 
+                            and player.PlayerGui.Run.Frame.Frame:FindFirstChild("Frame") 
+                            and player.PlayerGui.Run.Frame.Frame.Frame:FindFirstChild("StaminaBarScript")
+                        if staminaScript then
+                            staminaScript.Disabled = true
+                        end
+                    end
+                end
+            end)
+        end
+    end
+})
+ 
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+getgenv().knc = false
+
+local AntiKnockbackConnection
+
+local function RemoveKnockbackObjects(character)
+	if not character then return end
+
+	for _, v in ipairs(character:GetDescendants()) do
+		if v:IsA("BodyVelocity")
+		or v:IsA("LinearVelocity")
+		or v:IsA("VectorForce")
+		or v:IsA("BodyForce")
+		or v:IsA("BodyPosition")
+		or v:IsA("BodyGyro") then
+			v:Destroy()
+		end
+	end
+end
+
+local function StartAntiKnockback()
+	local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+	local root = character:WaitForChild("HumanoidRootPart")
+
+	RemoveKnockbackObjects(character)
+
+	if AntiKnockbackConnection then
+		AntiKnockbackConnection:Disconnect()
+	end
+
+	AntiKnockbackConnection = character.DescendantAdded:Connect(function(des)
+		if getgenv().knc then
+			if des:IsA("BodyVelocity")
+			or des:IsA("LinearVelocity")
+			or des:IsA("VectorForce")
+			or des:IsA("BodyForce")
+			or des:IsA("BodyPosition")
+			or des:IsA("BodyGyro") then
+				task.wait()
+				des:Destroy()
+			end
+		end
+	end)
+
+	task.spawn(function()
+		while getgenv().knc do
+			task.wait(0.1)
+
+			local char = LocalPlayer.Character
+			if char then
+				RemoveKnockbackObjects(char)
+			end
+		end
+	end)
+end
+
+PlayerTab:CreateToggle({
+	Name = "Anti Knockback",
+	CurrentValue = false,
+	Flag = "AntiKnockback",
+
+	Callback = function(Value)
+		getgenv().knc = Value
+
+		if Value then
+			StartAntiKnockback()
+		else
+			if AntiKnockbackConnection then
+				AntiKnockbackConnection:Disconnect()
+				AntiKnockbackConnection = nil
+			end
+
+			local character = LocalPlayer.Character
+			if character then
+				RemoveKnockbackObjects(character)
+			end
+		end
+	end,
+})
+
+LocalPlayer.CharacterAdded:Connect(function()
+	task.wait(1)
+
+	if getgenv().knc then
+		StartAntiKnockback()
+	end
+end)
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local AntiCameraShakeEnabled = false
+local CameraConnection
+
+local function RemoveCameraEffects()
+	local Character = LocalPlayer.Character
+	if not Character then return end
+
+	for _, v in ipairs(Character:GetDescendants()) do
+		if v.Name == "CameraBobbing"
+		or v.Name == "CameraShake"
+		or v.Name == "HeadBob"
+		or v.Name == "Bobbing" then
+			v:Destroy()
+		end
+	end
+end
+
+PlayerTab:CreateToggle({
+	Name = "No Camera Bobbing",
+	CurrentValue = false,
+	Flag = "NoCameraBobbing",
+
+	Callback = function(Value)
+		AntiCameraShakeEnabled = Value
+
+		if Value then
+			CameraConnection = task.spawn(function()
+				while AntiCameraShakeEnabled do
+					task.wait(0.25)
+					pcall(RemoveCameraEffects)
+				end
+			end)
+		end
+	end,
+})
+
+LocalPlayer.CharacterAdded:Connect(function()
+	task.wait(1)
+
+	if AntiCameraShakeEnabled then
+		RemoveCameraEffects()
+	end
+end)
+
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local bloodRemoved = false
+local BloodConnection
+
+local function RemoveBlood()
+	local playerGui = LocalPlayer:FindFirstChild("PlayerGui")
+	if not playerGui then return end
+
+	for _, v in ipairs(playerGui:GetChildren()) do
+		if v.Name == "BloodGui" or v.Name:lower():find("blood") then
+			v:Destroy()
+		end
+	end
+end
+
+PlayerTab:CreateToggle({
+	Name = "Disable Blood",
+	CurrentValue = false,
+	Flag = "RemoveBloodToggle",
+
+	Callback = function(Value)
+		bloodRemoved = Value
+
+		if Value then
+			RemoveBlood()
+
+			if BloodConnection then
+				BloodConnection:Disconnect()
+			end
+
+			local playerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+			BloodConnection = playerGui.ChildAdded:Connect(function(child)
+				if bloodRemoved and (child.Name == "BloodGui" or child.Name:lower():find("blood")) then
+					task.wait()
+					child:Destroy()
+				end
+			end)
+		else
+			if BloodConnection then
+				BloodConnection:Disconnect()
+				BloodConnection = nil
+			end
+		end
+	end,
+})
+
+LocalPlayer.CharacterAdded:Connect(function()
+	task.wait(1)
+
+	if bloodRemoved then
+		RemoveBlood()
+	end
+end)
+
+local Toggle = PlayerTab:CreateToggle({
+	Name = "Instant Respawn",
+	CurrentValue = false,
+	Flag = "FasterRespawn",
+	Callback = function(Value)
+		_G.respawn = Value
+ 
+		if Value then
+			task.spawn(function()
+				while _G.respawn and task.wait(1) do
+					local player = game:GetService("Players").LocalPlayer
+					local character = player.Character
+					local humanoid = character and character:FindFirstChildWhichIsA("Humanoid")
+ 
+					if humanoid and humanoid.Health <= 0 then
+						game:GetService("ReplicatedStorage"):WaitForChild("RespawnRE"):FireServer()
+					end
+				end
+			end)
+		end
+	end,
+})
+ 
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local lastPosition
+local respawnConnection
+local deathConnection
+ 
+PlayerTab:CreateToggle({
+    Name = "Respawn Where You Died",
+    CurrentValue = false,
+    Flag = "RespawnWhereDied",
+    Callback = function(state)
+        if state then
+            local function setup()
+                local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+                local humanoid = character:WaitForChild("Humanoid")
+                local root = character:WaitForChild("HumanoidRootPart")
+ 
+                deathConnection = humanoid.Died:Connect(function()
+                    if root then
+                        lastPosition = root.CFrame
+                    end
+                end)
+ 
+                respawnConnection = LocalPlayer.CharacterAdded:Connect(function(char)
+                    local newRoot = char:WaitForChild("HumanoidRootPart")
+                    if lastPosition then
+                        newRoot.CFrame = lastPosition
+                    end
+                    setup()
+                end)
+            end
+ 
+            setup()
+        else
+            if respawnConnection then
+                respawnConnection:Disconnect()
+                respawnConnection = nil
+            end
+            if deathConnection then
+                deathConnection:Disconnect()
+                deathConnection = nil
+            end
+        end
+    end,
+})
+
+local GunModsTab = Window:CreateTab("Weapon", "crosshair")
+GunModsTab:CreateSection("Weapon Modifications")
+
+local originalData = {}
+local connection
+local rainbowConnection
+local RainbowEnabled = false
+
+GunModsTab:CreateToggle({
+    Name = "Rainbow Gun",
+    Flag = "GunChams_Toggle",
+    CurrentValue = false,
+ 
+    Callback = function(state)
+ 
+        local player = game.Players.LocalPlayer
+        local character = player.Character or player.CharacterAdded:Wait()
+ 
+        local function applyEffect(tool)
+            if not tool then return end
+ 
+            for _, part in ipairs(tool:GetDescendants()) do
+                if part:IsA("BasePart") then
+ 
+                    if not originalData[part] then
+                        originalData[part] = {
+                            Color = part.Color,
+                            Material = part.Material
+                        }
+                    end
+ 
+                    part.Material = Enum.Material.Neon
+                end
+            end
+        end
+ 
+        local function revertEffect()
+            for part, data in pairs(originalData) do
+                if part and part.Parent then
+                    part.Color = data.Color
+                    part.Material = data.Material
+                end
+            end
+            originalData = {}
+        end
+ 
+        if state then
+            local tool = character:FindFirstChildOfClass("Tool")
+            if tool then
+                applyEffect(tool)
+            end
+ 
+            if connection then
+                connection:Disconnect()
+            end
+ 
+            connection = character.ChildAdded:Connect(function(child)
+                if child:IsA("Tool") then
+                    applyEffect(child)
+                end
+            end)
+ 
+            -- Rainbow effect
+            RainbowEnabled = true
+ 
+            if rainbowConnection then
+                rainbowConnection:Disconnect()
+            end
+ 
+            rainbowConnection = game:GetService("RunService").RenderStepped:Connect(function()
+                if not RainbowEnabled then return end
+ 
+                local hue = (tick() % 5) / 5
+                local color = Color3.fromHSV(hue, 1, 1)
+ 
+                for part, _ in pairs(originalData) do
+                    if part and part.Parent then
+                        part.Color = color
+                    end
+                end
+            end)
+ 
+        else
+            RainbowEnabled = false
+ 
+            if connection then
+                connection:Disconnect()
+                connection = nil
+            end
+ 
+            if rainbowConnection then
+                rainbowConnection:Disconnect()
+                rainbowConnection = nil
+            end
+ 
+            revertEffect()
+        end
+    end
+})
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local Debris = game:GetService("Debris")
+local Workspace = game:GetService("Workspace")
+
+local LocalPlayer = Players.LocalPlayer
+
+-- Impact Graffiti
+local ImpactImageEnabled = false
+local ImageID = "rbxthumb://type=Asset&id=83113397492464&w=420&h=420"
+
+local function SpawnImageAt(position, normal)
+	local holder = Instance.new("Part")
+	holder.Name = "CertifiedImpact"
+	holder.Anchored = true
+	holder.CanCollide = false
+	holder.Transparency = 1
+	holder.Size = Vector3.new(8, 8, 0.05)
+
+	holder.CFrame = CFrame.lookAt(
+		position + normal * 0.05,
+		position + normal
+	)
+
+	holder.Parent = Workspace
+
+	local surface = Instance.new("SurfaceGui")
+	surface.Face = Enum.NormalId.Front
+	surface.AlwaysOnTop = true
+	surface.Parent = holder
+
+	local image = Instance.new("ImageLabel")
+	image.BackgroundTransparency = 1
+	image.Size = UDim2.fromScale(1, 1)
+	image.Image = ImageID
+	image.Parent = surface
+
+	Debris:AddItem(holder, 10)
+end
+
+UIS.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
+	if not ImpactImageEnabled then return end
+	if input.UserInputType ~= Enum.UserInputType.MouseButton1
+and input.UserInputType ~= Enum.UserInputType.Touch then
+	return
+end
+
+	local character = LocalPlayer.Character
+	if not character then return end
+
+	local tool = character:FindFirstChildOfClass("Tool")
+	if not tool then return end
+
+	local camera = Workspace.CurrentCamera
+	local mousePos = UIS:GetMouseLocation()
+	local ray = camera:ViewportPointToRay(mousePos.X, mousePos.Y)
+
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = {character}
+
+	local result = Workspace:Raycast(ray.Origin, ray.Direction * 1000, params)
+
+	if result then
+		SpawnImageAt(result.Position, result.Normal)
+	end
+end)
+
+-- Bullet Flamethrower Trail
+local GunFireEnabled = false
+local HookedTools = {}
+local LastShotTime = 0
+local CurrentMuzzle = nil
+
+local MAX_BARREL_DISTANCE = 18
+local SHOT_WINDOW = 0.4
+
+local function GetMuzzlePart(tool)
+	for _, v in ipairs(tool:GetDescendants()) do
+		local n = v.Name:lower()
+
+		if v:IsA("Attachment") and (n:find("muzzle") or n:find("barrel") or n:find("fire")) then
+			return v
+		end
+
+		if v:IsA("BasePart") and (n:find("muzzle") or n:find("barrel") or n:find("handle")) then
+			return v
+		end
+	end
+
+	return tool:FindFirstChild("Handle")
+end
+
+local function GetMuzzlePosition()
+	if not CurrentMuzzle then return nil end
+
+	if CurrentMuzzle:IsA("Attachment") then
+		return CurrentMuzzle.WorldPosition
+	elseif CurrentMuzzle:IsA("BasePart") then
+		return CurrentMuzzle.Position
+	end
+
+	return nil
+end
+
+local function AddFlamethrowerTrail(bullet)
+	if not GunFireEnabled then return end
+	if not bullet or not bullet:IsA("BasePart") then return end
+	if bullet:FindFirstChild("ScorpioFlameTrail") then return end
+
+	local a0 = Instance.new("Attachment")
+	a0.Name = "FlameA0"
+	a0.Position = Vector3.new(0, 1, 0)
+	a0.Parent = bullet
+
+	local a1 = Instance.new("Attachment")
+	a1.Name = "FlameA1"
+	a1.Position = Vector3.new(0, -1, 0)
+	a1.Parent = bullet
+
+	local trail = Instance.new("Trail")
+	trail.Name = "ScorpioFlameTrail"
+	trail.Attachment0 = a0
+	trail.Attachment1 = a1
+	trail.Texture = "rbxassetid://248625108"
+	trail.FaceCamera = true
+	trail.LightEmission = 1
+	trail.LightInfluence = 0
+	trail.Lifetime = 1.5
+	trail.MinLength = 0.01
+
+	trail.WidthScale = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 5),
+		NumberSequenceKeypoint.new(0.5, 4),
+		NumberSequenceKeypoint.new(1, 0)
+	})
+
+	trail.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 200)),
+		ColorSequenceKeypoint.new(0.3, Color3.fromRGB(255, 180, 0)),
+		ColorSequenceKeypoint.new(0.7, Color3.fromRGB(255, 80, 0)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(120, 0, 0))
+	})
+
+	trail.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0),
+		NumberSequenceKeypoint.new(0.8, 0.15),
+		NumberSequenceKeypoint.new(1, 1)
+	})
+
+	trail.Parent = bullet
+
+	local flame = Instance.new("ParticleEmitter")
+	flame.Name = "ScorpioBeamFlame"
+	flame.Texture = "rbxassetid://248625108"
+	flame.Rate = 300
+	flame.Lifetime = NumberRange.new(1, 2)
+	flame.Speed = NumberRange.new(0, 2)
+	flame.LightEmission = 1
+	flame.SpreadAngle = Vector2.new(180, 180)
+
+	flame.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 3),
+		NumberSequenceKeypoint.new(0.5, 2),
+		NumberSequenceKeypoint.new(1, 0)
+	})
+
+	flame.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 150)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 120, 0)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 0, 0))
+	})
+
+	flame.Parent = bullet
+
+	Debris:AddItem(a0, 5)
+	Debris:AddItem(a1, 5)
+	Debris:AddItem(trail, 5)
+	Debris:AddItem(flame, 5)
+end
+
+local function HookTool(tool)
+	if HookedTools[tool] then return end
+	HookedTools[tool] = true
+
+	tool.Equipped:Connect(function()
+		CurrentMuzzle = GetMuzzlePart(tool)
+	end)
+
+	tool.Unequipped:Connect(function()
+		if CurrentMuzzle and CurrentMuzzle:IsDescendantOf(tool) then
+			CurrentMuzzle = nil
+		end
+	end)
+
+	tool.Activated:Connect(function()
+		if not GunFireEnabled then return end
+		CurrentMuzzle = GetMuzzlePart(tool)
+		LastShotTime = os.clock()
+	end)
+end
+
+local function HookCharacter(char)
+	for _, v in ipairs(char:GetChildren()) do
+		if v:IsA("Tool") then
+			HookTool(v)
+		end
+	end
+
+	char.ChildAdded:Connect(function(v)
+		if v:IsA("Tool") then
+			HookTool(v)
+		end
+	end)
+end
+
+if LocalPlayer.Character then
+	HookCharacter(LocalPlayer.Character)
+end
+
+LocalPlayer.CharacterAdded:Connect(HookCharacter)
+
+Workspace.DescendantAdded:Connect(function(obj)
+	if not GunFireEnabled then return end
+	if not obj:IsA("BasePart") then return end
+	if os.clock() - LastShotTime > SHOT_WINDOW then return end
+
+	local name = obj.Name:lower()
+
+	if not (
+		name:find("bullet")
+		or name:find("projectile")
+		or name:find("tracer")
+		or name:find("ray")
+	) then
+		return
+	end
+
+	task.wait()
+
+	local muzzlePos = GetMuzzlePosition()
+	if not muzzlePos then return end
+
+	local distance = (obj.Position - muzzlePos).Magnitude
+
+	if distance <= MAX_BARREL_DISTANCE then
+		AddFlamethrowerTrail(obj)
+	end
+end)
+
+GunModsTab:CreateToggle({
+	Name = "Bullet Graffiti",
+	CurrentValue = false,
+	Flag = "ImpactGraffiti",
+
+	Callback = function(Value)
+		ImpactImageEnabled = Value
+	end,
+})
+
+GunModsTab:CreateToggle({
+	Name = "Bullet Flamethrower",
+	CurrentValue = false,
+	Flag = "BulletFlamethrowerTrail",
+
+	Callback = function(Value)
+		GunFireEnabled = Value
+	end,
+})
+
+local GunModsSection1 = GunModsTab:CreateSection("Ammo Modifications")
+
+GunModsTab:CreateParagraph({
+    Title = "Infinite Ammo Guide",
+    Content = "Equip the weapon and matching ammo, enable Infinite Ammo, then reload to activate!"
+})
+
+GunModsTab:CreateToggle({
+    Name = "Infinite Ammo",
+    CurrentValue = false,
+    Callback = function(Value)
+        local tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool")
+        if tool and tool:FindFirstChild("Setting") then
+            local setting = require(tool.Setting)
+            setting.LimitedAmmoEnabled = not Value
+            if Value then
+                setting.MaxAmmo = 100000
+                setting.AmmoPerMag = 100000
+                setting.Ammo = 100000
+            end
+        end
+    end
+})
+
+GunModsTab:CreateToggle({
+    Name = "Automatic Gun",
+    Callback = function()
+        local tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool")
+        if tool and tool:FindFirstChild("Setting") then
+            require(tool.Setting).Auto = true
+            print("Gun set to Automatic")
+        end
+    end
+})
+ 
+GunModsTab:CreateToggle({
+    Name = "No Fire Rate",
+    Callback = function()
+        local tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool")
+        if tool and tool:FindFirstChild("Setting") then
+            require(tool.Setting).FireRate = 0.05
+            print("No Fire Rate applied")
+        end
+    end
+})
+
+local GunModsSection2 = GunModsTab:CreateSection("Weapon Modifications")
+
+local OriginalEquipTimes = {}
+
+local OriginalEquipTimes = {}
+
+local function SetInstantEquip(enabled)
+	local player = game.Players.LocalPlayer
+
+	local function HandleTool(tool)
+		if not tool:IsA("Tool") then return end
+
+		local settingModule = tool:FindFirstChild("Setting")
+		if not settingModule then return end
+
+		local success, setting = pcall(require, settingModule)
+		if not success then return end
+
+		if OriginalEquipTimes[tool] == nil then
+			OriginalEquipTimes[tool] = setting.EquipTime or 0
+		end
+
+		if enabled then
+			setting.EquipTime = 0
+		else
+			setting.EquipTime = OriginalEquipTimes[tool]
+		end
+	end
+
+	if player.Backpack then
+		for _, tool in ipairs(player.Backpack:GetChildren()) do
+			HandleTool(tool)
+		end
+	end
+
+	if player.Character then
+		for _, tool in ipairs(player.Character:GetChildren()) do
+			HandleTool(tool)
+		end
+	end
+end
+
+GunModsTab:CreateToggle({
+	Name = "Instant Equip",
+	CurrentValue = false,
+	Flag = "InstantEquip",
+
+	Callback = function(Value)
+		SetInstantEquip(Value)
+	end,
+})
+ 
+GunModsTab:CreateToggle({
+    Name = "Instant Reload",
+    CurrentValue = false,
+    Callback = function(Value)
+        local tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool")
+        if tool and tool:FindFirstChild("Setting") then
+            local setting = require(tool.Setting)
+ 
+            if Value then
+                setting.ReloadTime = 0
+            else
+                setting.ReloadTime = 0 
+            end
+        end
+    end
+})
+ 
+GunModsTab:CreateToggle({
+    Name = "No Jamming",
+    CurrentValue = false,
+    Callback = function(Value)
+        local tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool")
+        if tool and tool:FindFirstChild("Setting") then
+            local setting = require(tool.Setting)
+            if Value then
+                setting.JamChance = 0
+            else
+                setting.JamChance = 0.1
+            end
+        end
+    end
+})
+ 
+GunModsTab:CreateToggle({
+    Name = "Reduce Recoil",
+    CurrentValue = false,
+    Callback = function(Value)
+        local tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool")
+        if tool and tool:FindFirstChild("Settings") then
+            local settings = require(tool.Settings)
+            settings.Recoil = Value and 0 or 0
+        end
+    end
+})
+ 
+GunModsTab:CreateToggle({
+    Name = "One Shot Players",
+    Callback = function()
+        local tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool")
+        if tool and tool:FindFirstChild("Setting") then
+            require(tool.Setting).BaseDamage = 9e9
+            print("Infinite Damage applied")
+        end
+    end
+})
+ 
+GunModsTab:CreateToggle({
+    Name = "LifeSteal",
+    CurrentValue = false,
+    Callback = function(Value)
+        local tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool")
+        if tool and tool:FindFirstChild("Setting") then
+            local setting = require(tool.Setting)
+            if Value then
+                setting.LifeSteal = true
+            else
+                setting.LifeSteal = false
+            end
+        end
+    end
+})
+
+local GunModsSection = GunModsTab:CreateSection("Combat")
+
+getgenv().killbring = false
+
+GunModsTab:CreateToggle({
+    Name = "KillBring",
+    CurrentValue = false,
+    Flag = "KillBring",
+
+    Callback = function(toggle)
+        getgenv().killbring = toggle
+
+        if toggle then
+            task.spawn(function()
+                while getgenv().killbring do
+                    local speaker = game.Players.LocalPlayer
+                    local speakerChar = speaker.Character
+                    local speakerRoot = speakerChar and speakerChar:FindFirstChild("HumanoidRootPart")
+
+                    if not speakerRoot then
+                        task.wait()
+                        continue
+                    end
+
+                    local radius = 15
+                    local players = game.Players:GetPlayers()
+                    local count = math.max(#players - 1, 1)
+                    local step = (2 * math.pi) / count
+                    local i = 0
+
+                    for _, target in ipairs(players) do
+                        if target ~= speaker and target.Character then
+                            local targetRoot = target.Character:FindFirstChild("HumanoidRootPart")
+                            local humanoid = target.Character:FindFirstChildOfClass("Humanoid")
+
+                            if targetRoot then
+                                if humanoid then
+                                    humanoid.Sit = false
+                                end
+
+                                local angle = i * step
+                                local offset = Vector3.new(
+                                    math.cos(angle) * radius,
+                                    1,
+                                    math.sin(angle) * radius
+                                )
+
+                                targetRoot.CFrame = speakerRoot.CFrame + offset
+                                i += 1
+                            end
+                        end
+                    end
+
+                    task.wait(0.3)
+                end
+            end)
+        end
+    end
+})
+
+function dmg(target, hpart, damage)
+    game:GetService("ReplicatedStorage").InflictTarget:FireServer(
+        game.Players.LocalPlayer.Character:FindFirstChildWhichIsA("Tool"),
+        game.Players.LocalPlayer,
+        target.Character.Humanoid,
+        target.Character[hpart],
+        damage,
+        {0, 0, false, false,
+            game.Players.LocalPlayer.Character:FindFirstChildWhichIsA("Tool").GunScript_Server.IgniteScript,
+            game.Players.LocalPlayer.Character:FindFirstChildWhichIsA("Tool").GunScript_Server.IcifyScript,
+            100, 100},
+        {false, 5, 3},
+        target.Character[hpart],
+        {false, {1930359546}, 1, 1.5, 1},
+        nil,
+        nil,
+        true
+    )
+end
+
+function checkgun()
+    local player = game.Players.LocalPlayer
+    local gunTool = nil
+
+    for _, v in pairs(player.Backpack:GetDescendants()) do
+        if v:IsA("LocalScript") and v.Name == "GunScript_Local" then
+            gunTool = v.Parent
+            break
+        end
+    end
+
+    if not gunTool and player.Character then
+        for _, v in pairs(player.Character:GetDescendants()) do
+            if v:IsA("LocalScript") and v.Name == "GunScript_Local" then
+                gunTool = v.Parent
+                break
+            end
+        end
+    end
+
+    if gunTool and gunTool:IsA("Tool") then
+        player.Character:WaitForChild("Humanoid"):EquipTool(gunTool)
+    end
+
+    return gunTool
+end
+
+local Button = GunModsTab:CreateButton({
+    Name = "Kill Aura",
+    Locked = false,
+    Callback = function()
+        local gun = checkgun()
+        if not gun then
+            Rayfield:Notify({
+                Title = "Kill Aura",
+                Content = "You Gotta Have a Gun Dumbass.",
+                Duration = 5,
+                Image = "ban",
+            })
+            return
+        end
+
+        local duration = 5
+        local startTime = tick()
+
+        while tick() - startTime < duration do
+            local fireRemote = gun:FindFirstChild("Fire") or gun:FindFirstChild("Shoot") or gun:FindFirstChild("Remote")
+            if fireRemote and fireRemote:IsA("RemoteEvent") then
+                fireRemote:FireServer()
+            elseif fireRemote and fireRemote:IsA("RemoteFunction") then
+                fireRemote:InvokeServer()
+            elseif gun.Activate then
+                gun:Activate()
+            end
+
+            local handle = gun:FindFirstChild("Handle")
+            local muzzleEffect = gun:FindFirstChild("GunScript_Local") and gun.GunScript_Local:FindFirstChild("MuzzleEffect")
+            if handle and muzzleEffect and game.ReplicatedStorage:FindFirstChild("VisualizeMuzzle") then
+                game.ReplicatedStorage.VisualizeMuzzle:FireServer(
+                    handle,
+                    true,
+                    {false, 7, Color3.new(1, 1.1098, 0), 15, true, 0.02},
+                    muzzleEffect
+                )
+            end
+
+            for _, v in pairs(game.Players:GetPlayers()) do
+                if v ~= game.Players.LocalPlayer then
+                    local char = v.Character
+                    if char and char:FindFirstChild("Head") and char:FindFirstChild("Humanoid") then
+                        dmg(v, "Head", 1000)
+                    end
+                end
+            end
+            wait(0.1)
+        end
+
+        Rayfield:Notify({
+            Title = "Kill Aura",
+            Content = "Black Mythical Drac Unlocked",
+            Duration = 5,
+            Image = "trophy",
+        })
+    end
+})
+
+local BankTab = Window:CreateTab("Wallet", "circle-dollar-sign")
+BankTab:CreateSection("AutoFarms")
+
+-- ALWAYS ensure tab exists first
+if not BankTab then
+    warn("BankTab is nil - check tab creation order")
+    return
+end
+
+local farming = false
+local farmThread = nil
+local lp = game.Players.LocalPlayer
+
+local function getWallSpot()
+    for _, v in pairs(workspace:WaitForChild("ConstructionStuff"):GetChildren()) do
+        if v:IsA("Part") and v.Name:find("Wall") then
+            local prompt = v:FindFirstChild("Prompt")
+            if prompt and prompt.Enabled then
+                return v
+            end
+        end
+    end
+end
+
+local function tp(cf)
+    local char = lp.Character or lp.CharacterAdded:Wait()
+    local hum = char:WaitForChild("Humanoid")
+    local hrp = char:WaitForChild("HumanoidRootPart")
+
+    hum:ChangeState(0)
+
+    local timeout = 0
+    while lp:GetAttribute("LastACPos") and timeout < 2 do
+        timeout += task.wait()
+    end
+
+    hrp.CFrame = cf
+    task.wait(0.1)
+    hum:ChangeState(2)
+end
+
+local function farmLoop()
+    while farming do
+        local char = lp.Character or lp.CharacterAdded:Wait()
+        local hum = char:FindFirstChild("Humanoid")
+
+        if not hum or hum.Health <= 0 then
+            task.wait(0.5)
+            continue
+        end
+
+        if not lp:GetAttribute("WorkingJob") then
+            tp(CFrame.new(-1729, 371, -1171))
+            task.wait(0.3)
+
+            local start = workspace.ConstructionStuff:FindFirstChild("Start Job")
+            if start and start:FindFirstChild("Prompt") then
+                fireproximityprompt(start.Prompt)
+            end
+
+            repeat task.wait() until lp:GetAttribute("WorkingJob") or not farming
+        end
+
+        local hasWood = lp.Backpack:FindFirstChild("PlyWood") or char:FindFirstChild("PlyWood")
+
+        if not hasWood then
+            tp(CFrame.new(-1728, 371, -1178))
+
+            local grab = workspace.ConstructionStuff:FindFirstChild("Grab Wood")
+
+            repeat
+                task.wait()
+                if grab and grab:FindFirstChild("Prompt") then
+                    fireproximityprompt(grab.Prompt)
+                end
+
+                hasWood = lp.Backpack:FindFirstChild("PlyWood") or char:FindFirstChild("PlyWood")
+            until hasWood or not farming
+        end
+
+        local tool = lp.Backpack:FindFirstChild("PlyWood")
+        if tool then
+            char.Humanoid:EquipTool(tool)
+        end
+
+        local spot = getWallSpot()
+        if not spot then
+            task.wait(0.3)
+            continue
+        end
+
+        tp(spot.CFrame)
+
+        repeat
+            task.wait()
+            if spot:FindFirstChild("Prompt") then
+                fireproximityprompt(spot.Prompt)
+            end
+        until not char:FindFirstChild("PlyWood") or not spot.Prompt.Enabled or not farming
+
+        task.wait(0.15)
+    end
+end
+
+BankTab:CreateToggle({
+    Name = "⚡️ Construction",
+    CurrentValue = false,
+    Flag = "ConstructionFarm",
+
+    Callback = function(Value)
+        farming = Value
+
+        if Value then
+            if not farmThread then
+                farmThread = task.spawn(function()
+                    local success, err = pcall(farmLoop)
+                    if not success then
+                        warn("Farm crashed:", err)
+                    end
+                    farmThread = nil
+                end)
+            end
+        else
+            if farmThread then
+                task.cancel(farmThread)
+                farmThread = nil
+            end
+        end
+    end
+})
+
+local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+getgenv().StudioRunning = false
+
+local function RootPart()
+    local char = LocalPlayer.Character
+    return char and char:FindFirstChild("HumanoidRootPart")
+end
+
+local function enableSwimMethod()
+    getgenv().SwimMethod = true
+    task.wait(0.2)
+end
+
+local function disableSwimMethod()
+    getgenv().SwimMethod = false
+end
+
+local function safeFirePrompt(prompt)
+    if prompt and prompt:IsA("ProximityPrompt") then
+        prompt.HoldDuration = 0
+        prompt.RequiresLineOfSight = false
+        prompt:InputHoldBegin()
+        task.wait(prompt.HoldDuration or 0)
+        prompt:InputHoldEnd()
+    end
+end
+
+local function studioPrompt()
+    local folder = workspace:FindFirstChild("StudioPay")
+    local money = folder and folder:FindFirstChild("Money")
+    if not money then return end
+
+    for _, v in pairs(money:GetDescendants()) do
+        if v:IsA("ProximityPrompt") and v.Name == "Prompt" then
+            v.HoldDuration = 0
+            v.RequiresLineOfSight = false
+        end
+    end
+end
+
+local function getOffsetPosition(basePos, distance)
+    local angle = math.rad(math.random(0, 359))
+
+    return CFrame.new(
+        basePos.X + math.cos(angle) * distance,
+        basePos.Y + 2,
+        basePos.Z + math.sin(angle) * distance
+    )
+end
+
+local function getSeat()
+    local seat
+    local targetPosition = Vector3.new(-1487.578369140625, 251.75901794433594, -408.8100891113281)
+
+    local map = workspace:FindFirstChild("1# Map")
+    local randomStuff = map and map:FindFirstChild("RandomStuff")
+
+    if not randomStuff then
+        return nil
+    end
+
+    for _, obj in pairs(randomStuff:GetDescendants()) do
+        if obj:IsA("Seat") and (obj.Position - targetPosition).Magnitude < 1 then
+            seat = obj
+            break
+        end
+    end
+
+    if not seat then
+        for _, obj in pairs(randomStuff:GetDescendants()) do
+            if obj:IsA("Seat") then
+                seat = obj
+                break
+            end
+        end
+    end
+
+    return seat
+end
+
+local function TeleportTo(cf)
+    local root = RootPart()
+    local char = LocalPlayer.Character
+    local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+
+    if not root or not humanoid then
+        return
+    end
+
+    local seat = getSeat()
+
+    if seat then
+        local originalSeatCFrame = seat.CFrame
+        local targetCFrame = typeof(cf) == "CFrame" and cf or CFrame.new(cf)
+
+        seat.CFrame = root.CFrame
+        task.wait(0.8)
+
+        seat:Sit(humanoid)
+        task.wait(0.8)
+
+        seat.CFrame = targetCFrame * CFrame.new(0, -1, 0)
+        task.wait(0.6)
+
+        humanoid.Sit = false
+        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+
+        task.wait()
+        seat.CFrame = originalSeatCFrame
+    else
+        root.CFrame = cf
+    end
+
+    task.wait(0.5)
+end
+
+local function RobStudioAuto()
+    local root = RootPart()
+    if not root then
+        return "NoRoot"
+    end
+
+    local studioPay = workspace:FindFirstChild("StudioPay")
+    local moneyFolder = studioPay and studioPay:FindFirstChild("Money")
+
+    if not moneyFolder then
+        return "NoCash"
+    end
+
+    studioPrompt()
+
+    local prompts = {}
+
+    for _, v in pairs(moneyFolder:GetDescendants()) do
+        if v:IsA("ProximityPrompt") and v.Name == "Prompt" and v.Enabled then
+            table.insert(prompts, v)
+        end
+    end
+
+    if #prompts == 0 then
+        return "NoCash"
+    end
+
+    local oldCFrameStudio = root.CFrame
+
+    for _, v in ipairs(prompts) do
+        enableSwimMethod()
+
+        local parent = v.Parent
+
+        if parent and parent:IsA("BasePart") then
+            TeleportTo(getOffsetPosition(parent.Position, 1))
+
+            local currentRoot = RootPart()
+
+            if currentRoot then
+                currentRoot.CFrame = CFrame.lookAt(
+                    currentRoot.Position,
+                    parent.Position
+                )
+            end
+
+            task.wait(0.2)
+
+            repeat
+                safeFirePrompt(v)
+                task.wait(0.1)
+            until not v.Enabled
+        end
+
+        disableSwimMethod()
+    end
+
+    TeleportTo(oldCFrameStudio)
+    disableSwimMethod()
+
+    return "Done"
+end
+
+BankTab:CreateButton({
+    Name = "⚡ Studio",
+
+    Callback = function()
+        if getgenv().StudioRunning then
+            return
+        end
+
+        getgenv().StudioRunning = true
+
+        task.spawn(function()
+            local result = RobStudioAuto()
+
+            if result == "NoCash" then
+                Rayfield:Notify({
+                    Title = "Studio Robbery",
+                    Content = "Someone Already Robbed Studio.",
+                    Duration = 6.5,
+                    Image = "circle-dollar-sign",
+                })
+            elseif result == "Done" then
+                Rayfield:Notify({
+                    Title = "Studio Robbery",
+                    Content = "Finished Hitting The Lick.",
+                    Duration = 6.5,
+                    Image = "circle-dollar-sign",
+                })
+            end
+
+            disableSwimMethod()
+            getgenv().StudioRunning = false
+        end)
+    end,
+})
+
+local autoWithdraw = false
+local autoDeposit = false
+local autoDrop = false
+
+local WithdrawAmount = 90000
+local DepositAmount = 30000
+local DropAmount = 10000
+
+BankTab:CreateSection("Transactions")
+
+BankTab:CreateParagraph({
+    Title = "Amounts",
+    Content = "Withdraw: $90,000 | Deposit: $30,000 | Drop: $10,000"
+})
+
+BankTab:CreateToggle({
+    Name = "Auto Withdraw",
+    CurrentValue = false,
+    Flag = "AutoWithdraw",
+
+    Callback = function(Value)
+        autoWithdraw = Value
+
+        task.spawn(function()
+            while autoWithdraw do
+                pcall(function()
+                    game:GetService("ReplicatedStorage").BankAction:FireServer(
+                        "with",
+                        WithdrawAmount
+                    )
+                end)
+
+                task.wait(1)
+            end
+        end)
+    end,
+})
+
+BankTab:CreateToggle({
+    Name = "Auto Deposit",
+    CurrentValue = false,
+    Flag = "AutoDeposit",
+
+    Callback = function(Value)
+        autoDeposit = Value
+
+        task.spawn(function()
+            while autoDeposit do
+                pcall(function()
+                    game:GetService("ReplicatedStorage").BankAction:FireServer(
+                        "depo",
+                        DepositAmount
+                    )
+                end)
+
+                task.wait(1)
+            end
+        end)
+    end,
+})
+
+BankTab:CreateToggle({
+    Name = "Auto Drop",
+    CurrentValue = false,
+    Flag = "AutoDrop",
+
+    Callback = function(Value)
+        autoDrop = Value
+
+        task.spawn(function()
+            while autoDrop do
+                pcall(function()
+                    game:GetService("ReplicatedStorage")
+                        :WaitForChild("BankProcessRemote")
+                        :InvokeServer(
+                            "Drop",
+                            tostring(DropAmount)
+                        )
+                end)
+
+                task.wait(1)
+            end
+        end)
+    end,
+})
+
+BankTab:CreateButton({
+    Name = "Check Bank Balance",
+
+    Callback = function()
+        local balance = game:GetService("Players").LocalPlayer.stored.Bank.Value
+
+        Rayfield:Notify({
+            Title = "Money Check",
+            Content = "Your current bank balance is: $" .. tostring(balance),
+            Duration = 3
+        })
+    end
+})
+
+--// RAINBOW CAR
+
+local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local carRainbowConnection
+local originalCarData = {}
+local CarRainbowEnabled = false
+
+local function Notify(title, text)
+    pcall(function()
+        Rayfield:Notify({
+            Title = title,
+            Content = text,
+            Duration = 4,
+            Image = 4483362458,
+        })
+    end)
+end
+
+local function GetCurrentVehicle()
+    local character = player.Character
+    if not character then return nil end
+
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    if not humanoid then return nil end
+
+    local seat = humanoid.SeatPart
+    if not seat then return nil end
+
+    return seat:FindFirstAncestorOfClass("Model")
+end
+
+local function ApplyCarEffect(vehicle)
+    if not vehicle then return end
+
+    for _, part in ipairs(vehicle:GetDescendants()) do
+        if part:IsA("BasePart") then
+            if not originalCarData[part] then
+                originalCarData[part] = {
+                    Color = part.Color,
+                    Material = part.Material
+                }
+            end
+
+            part.Material = Enum.Material.Metal
+        end
+    end
+end
+
+local function RevertCarEffect()
+    for part, data in pairs(originalCarData) do
+        if part and part.Parent then
+            part.Color = data.Color
+            part.Material = data.Material
+        end
+    end
+
+    originalCarData = {}
+end
+
+BankTab:CreateSection("Vechicle Mods")
+
+BankTab:CreateToggle({
+    Name = "Rainbow Vehicle",
+    CurrentValue = false,
+    Flag = "RainbowCar",
+
+    Callback = function(state)
+        if state then
+            CarRainbowEnabled = true
+
+            local vehicle = GetCurrentVehicle()
+
+            if not vehicle then
+                Notify("Rainbow Car", "Sit in a car first.")
+                CarRainbowEnabled = false
+                return
+            end
+
+            ApplyCarEffect(vehicle)
+
+            if carRainbowConnection then
+                carRainbowConnection:Disconnect()
+                carRainbowConnection = nil
+            end
+
+            carRainbowConnection = RunService.RenderStepped:Connect(function()
+                if not CarRainbowEnabled then return end
+
+                local currentVehicle = GetCurrentVehicle()
+
+                if not currentVehicle then
+                    return
+                end
+
+                ApplyCarEffect(currentVehicle)
+
+                local hue = (tick() % 5) / 5
+                local rainbow = Color3.fromHSV(hue, 1, 1)
+
+                for part, _ in pairs(originalCarData) do
+                    if part and part.Parent then
+                        part.Color = rainbow
+                    end
+                end
+            end)
+
+            Notify("Certified.Hub", "Rainbow Vehicle Enabled")
+        else
+            CarRainbowEnabled = false
+
+            if carRainbowConnection then
+                carRainbowConnection:Disconnect()
+                carRainbowConnection = nil
+            end
+
+            RevertCarEffect()
+            Notify("Certified.Hub", "Rainbow Vehicle Disabled")
+        end
+    end,
+})
+
+--// BRING CAR BUTTON FIXED + SIT DRIVER
+
+local Players = game:GetService("Players")
+local LP = Players.LocalPlayer
+
+local function Notify(title, text)
+    pcall(function()
+        Rayfield:Notify({
+            Title = title,
+            Content = text,
+            Duration = 3,
+            Image = 4483362458,
+        })
+    end)
+end
+
+local function GetSeat(model)
+    return model:FindFirstChild("DriveSeat", true)
+        or model:FindFirstChildWhichIsA("VehicleSeat", true)
+end
+
+local function GetNearestCar(hrp)
+    local CivCars = workspace:FindFirstChild("CivCars")
+    if not CivCars then return nil end
+
+    local nearestCar
+    local nearestDist = math.huge
+
+    for _, car in ipairs(CivCars:GetChildren()) do
+        if car:IsA("Model") then
+            local seat = GetSeat(car)
+
+            if seat and not seat.Occupant then
+                local dist = (seat.Position - hrp.Position).Magnitude
+
+                if dist < nearestDist then
+                    nearestDist = dist
+                    nearestCar = car
+                end
+            end
+        end
+    end
+
+    return nearestCar
+end
+
+local function ZeroCarVelocity(car)
+    for _, obj in ipairs(car:GetDescendants()) do
+        if obj:IsA("BasePart") then
+            obj.AssemblyLinearVelocity = Vector3.zero
+            obj.AssemblyAngularVelocity = Vector3.zero
+        end
+    end
+end
+
+local function BringCarToPlayer()
+    local char = LP.Character or LP.CharacterAdded:Wait()
+    local hrp = char:WaitForChild("HumanoidRootPart", 3)
+    local hum = char:FindFirstChildWhichIsA("Humanoid")
+
+    if not hrp or not hum then
+        Notify("Vehicle", "Character not found.")
+        return
+    end
+
+    local car = GetNearestCar(hrp)
+
+    if not car then
+        Notify("Vehicle", "No Vehicle Found.")
+        return
+    end
+
+    local seat = GetSeat(car)
+
+    if not seat then
+        Notify("Vehicle", "No driver seat found.")
+        return
+    end
+
+    hum.Sit = false
+    ZeroCarVelocity(car)
+
+    local targetSeatCFrame =
+        hrp.CFrame
+        * CFrame.new(0, 0, -12)
+        * CFrame.Angles(0, math.rad(180), 0)
+
+    local newCarPivot =
+        targetSeatCFrame
+        * seat.CFrame:Inverse()
+        * car:GetPivot()
+
+    car:PivotTo(newCarPivot)
+
+    task.wait(0.25)
+    ZeroCarVelocity(car)
+
+    hrp.CFrame = seat.CFrame * CFrame.new(0, 3, 0)
+    task.wait(0.15)
+
+    seat:Sit(hum)
+
+    task.wait(0.2)
+
+    if seat.Occupant ~= hum then
+        hrp.CFrame = seat.CFrame * CFrame.new(0, 2, 0)
+        task.wait(0.15)
+        seat:Sit(hum)
+    end
+
+    Notify("Vehicle", "Vehicle brought and seated.")
+end
+
+BankTab:CreateButton({
+    Name = "Bring Vehicle",
+
+    Callback = function()
+        BringCarToPlayer()
+    end,
+})
+
+--// SMOOTH CAR FLY
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+
+local LP = Players.LocalPlayer
+
+Config = Config or {}
+Config.TheBronx = Config.TheBronx or {}
+Config.TheBronx.carfly = false
+Config.TheBronx.carflyspeed = 160
+
+local flyConn
+local activeSeat
+local activeHum
+local activeCar
+local smoothVelocity = Vector3.zero
+
+local function Notify(title, text)
+    pcall(function()
+        Rayfield:Notify({
+            Title = title,
+            Content = text,
+            Duration = 3,
+            Image = 4483362458,
+        })
+    end)
+end
+
+local function StopCarFly()
+    Config.TheBronx.carfly = false
+    smoothVelocity = Vector3.zero
+
+    if flyConn then
+        flyConn:Disconnect()
+        flyConn = nil
+    end
+
+    if activeSeat then
+        activeSeat.AssemblyLinearVelocity = Vector3.zero
+        activeSeat.AssemblyAngularVelocity = Vector3.zero
+    end
+
+    activeSeat = nil
+    activeHum = nil
+    activeCar = nil
+end
+
+local function GetCurrentCar()
+    local char = LP.Character
+    if not char then return end
+
+    local hum = char:FindFirstChildWhichIsA("Humanoid")
+    if not hum then return end
+
+    local seat = hum.SeatPart
+    if not seat or not seat:IsA("VehicleSeat") then return end
+
+    local car = seat:FindFirstAncestorOfClass("Model")
+    if not car then return end
+
+    return car, seat, hum
+end
+
+local function StartCarFly()
+    StopCarFly()
+
+    activeCar, activeSeat, activeHum = GetCurrentCar()
+
+    if not activeCar or not activeSeat or not activeHum then
+        Notify("Car Fly", "Sit in a car first.")
+        return
+    end
+
+    Config.TheBronx.carfly = true
+
+    flyConn = RunService.Heartbeat:Connect(function()
+        if not Config.TheBronx.carfly then
+            StopCarFly()
+            return
+        end
+
+        if not activeHum or activeHum.SeatPart ~= activeSeat then
+            StopCarFly()
+            return
+        end
+
+        local cam = workspace.CurrentCamera
+        local camCF = cam.CFrame
+        local speed = Config.TheBronx.carflyspeed or 160
+
+        local move = Vector3.zero
+
+        if UIS:IsKeyDown(Enum.KeyCode.W) then move += camCF.LookVector end
+        if UIS:IsKeyDown(Enum.KeyCode.S) then move -= camCF.LookVector end
+        if UIS:IsKeyDown(Enum.KeyCode.A) then move -= camCF.RightVector end
+        if UIS:IsKeyDown(Enum.KeyCode.D) then move += camCF.RightVector end
+        if UIS:IsKeyDown(Enum.KeyCode.Space) then move += Vector3.new(0, 1, 0) end
+        if UIS:IsKeyDown(Enum.KeyCode.LeftControl) then move -= Vector3.new(0, 1, 0) end
+
+        local targetVelocity = Vector3.zero
+
+        if move.Magnitude > 0 then
+            targetVelocity = move.Unit * speed
+        end
+
+        smoothVelocity = smoothVelocity:Lerp(targetVelocity, 0.08)
+
+        activeSeat.AssemblyLinearVelocity = smoothVelocity
+        activeSeat.AssemblyAngularVelocity = Vector3.zero
+
+        local look = camCF.LookVector
+        local flatLook = Vector3.new(look.X, 0, look.Z)
+
+        if flatLook.Magnitude > 0 then
+            activeSeat.CFrame = activeSeat.CFrame:Lerp(
+                CFrame.lookAt(activeSeat.Position, activeSeat.Position + flatLook),
+                0.12
+            )
+        end
+    end)
+
+    Notify("Vehicle Fly", "Enabled.")
+end
+
+BankTab:CreateToggle({
+    Name = "Fly Vehicle",
+    CurrentValue = false,
+    Flag = "BankSmoothCarFly",
+
+    Callback = function(Value)
+        if Value then
+            StartCarFly()
+        else
+            StopCarFly()
+            Notify("Vehicle Fly", "Disabled.")
+        end
+    end,
+})
+
+BankTab:CreateSlider({
+    Name = "Vehicle Fly Speed",
+    Range = {20, 1000},
+    Increment = 5,
+    Suffix = "Speed",
+    CurrentValue = 160,
+    Flag = "BankCarFlySpeed",
+
+    Callback = function(Value)
+        Config.TheBronx.carflyspeed = Value
+    end,
+})
+
+--// FULL LOCKER / SETTINGS TAB
+
+SettingsTab = SettingsTab or Window:CreateTab("Locker", "settings")
+
+Players = game:GetService("Players")
+RunService = game:GetService("RunService")
+Lighting = game:GetService("Lighting")
+LocalPlayer = Players.LocalPlayer
+player = LocalPlayer
+
+getgenv().DefaultLighting = getgenv().DefaultLighting or {
+    Ambient = Lighting.Ambient,
+    OutdoorAmbient = Lighting.OutdoorAmbient,
+    FogStart = Lighting.FogStart,
+    FogEnd = Lighting.FogEnd,
+    FogColor = Lighting.FogColor,
+    Brightness = Lighting.Brightness,
+    GlobalShadows = Lighting.GlobalShadows,
+    ExposureCompensation = Lighting.ExposureCompensation,
+    ClockTime = Lighting.ClockTime
+}
+
+--// AURA MODELS
+
+getgenv().AuraModels = {
+    ["Godly"] = "rbxassetid://16699750981",
+    ["DragonBallZ"] = "rbxassetid://16699750981",
+    ["Green Aura"] = "rbxassetid://17423608498",
+    ["Electric Gold"] = "rbxassetid://15218491196",
+    ["Blue Lord"] = "rbxassetid://10974316799",
+    ["Angel Aura"] = "rbxassetid://83517465856027",
+    ["Dark Itachi uchiha"] = "rbxassetid://76200335500118",
+    ["Enchanted Glow"] = "rbxassetid://82162172100246",
+    ["Ethereal Aura"] = "rbxassetid://97041568674250",
+}
+
+--// SKYBOXES
+
+getgenv().SkyboxAssets = {
+    ["Bikini Bottom"]={Bk="rbxassetid://119768790079222",Dn="rbxassetid://119768790079222",Ft="rbxassetid://119768790079222",Lf="rbxassetid://119768790079222",Rt="rbxassetid://119768790079222",Up="rbxassetid://119768790079222"},
+    ["Acid Trip"]={Bk="http://www.roblox.com/asset/?id=16553658937",Dn="http://www.roblox.com/asset/?id=16553660713",Ft="http://www.roblox.com/asset/?id=16553662144",Lf="http://www.roblox.com/asset/?id=16553664042",Rt="http://www.roblox.com/asset/?id=16553665766",Up="http://www.roblox.com/asset/?id=16553667750"},
+    ["Snow"]={Bk="http://www.roblox.com/asset/?id=155657655",Dn="http://www.roblox.com/asset/?id=155674246",Ft="http://www.roblox.com/asset/?id=155657609",Lf="http://www.roblox.com/asset/?id=155657671",Rt="http://www.roblox.com/asset/?id=155657619",Up="http://www.roblox.com/asset/?id=155674931"},
+    ["Blue Space"]={Bk="rbxassetid://15536110634",Dn="rbxassetid://15536112543",Ft="rbxassetid://15536116141",Lf="rbxassetid://15536114370",Rt="rbxassetid://15536118762",Up="rbxassetid://15536117282"},
+    ["Realistic"]={Bk="rbxassetid://653719502",Dn="rbxassetid://653718790",Ft="rbxassetid://653719067",Lf="rbxassetid://653719190",Rt="rbxassetid://653718931",Up="rbxassetid://653719321"},
+    ["Stormy"]={Bk="http://www.roblox.com/asset/?id=18703245834",Dn="http://www.roblox.com/asset/?id=18703243349",Ft="http://www.roblox.com/asset/?id=18703240532",Lf="http://www.roblox.com/asset/?id=18703237556",Rt="http://www.roblox.com/asset/?id=18703235430",Up="http://www.roblox.com/asset/?id=18703232671"},
+    ["Simpsons"]={Bk="rbxassetid://71642187785150",Dn="rbxassetid://71642187785150",Ft="rbxassetid://71642187785150",Lf="rbxassetid://71642187785150",Rt="rbxassetid://71642187785150",Up="rbxassetid://71642187785150"},
+    ["Sunset"]={Bk="http://www.roblox.com/asset/?id=151165214",Dn="http://www.roblox.com/asset/?id=151165197",Ft="http://www.roblox.com/asset/?id=151165224",Lf="http://www.roblox.com/asset/?id=151165191",Rt="http://www.roblox.com/asset/?id=151165206",Up="http://www.roblox.com/asset/?id=151165227"},
+    ["Regular Show"]={Bk="http://www.roblox.com/asset/?id=86878794710617",Dn="http://www.roblox.com/asset/?id=86878794710617",Ft="http://www.roblox.com/asset/?id=86878794710617",Lf="http://www.roblox.com/asset/?id=86878794710617",Rt="http://www.roblox.com/asset/?id=86878794710617",Up="http://www.roblox.com/asset/?id=86878794710617"},
+    ["Space"]={Bk="http://www.roblox.com/asset/?id=166509999",Dn="http://www.roblox.com/asset/?id=166510057",Ft="http://www.roblox.com/asset/?id=166510116",Lf="http://www.roblox.com/asset/?id=166510092",Rt="http://www.roblox.com/asset/?id=166510131",Up="http://www.roblox.com/asset/?id=166510114"},
+    ["Default Roblox"]={Bk="rbxasset://textures/sky/sky512_bk.tex",Dn="rbxasset://textures/sky/sky512_dn.tex",Ft="rbxasset://textures/sky/sky512_ft.tex",Lf="rbxasset://textures/sky/sky512_lf.tex",Rt="rbxasset://textures/sky/sky512_rt.tex",Up="rbxasset://textures/sky/sky512_up.tex"},
+    ["Galaxy"]={Bk="rbxassetid://15983968922",Dn="rbxassetid://15983966825",Ft="rbxassetid://15983965025",Lf="rbxassetid://15983967420",Rt="rbxassetid://15983966246",Up="rbxassetid://15983964246"},
+    ["Minecraft"]={Bk="rbxassetid://8735166756",Dn="http://www.roblox.com/asset/?id=8735166707",Ft="http://www.roblox.com/asset/?id=8735231668",Lf="http://www.roblox.com/asset/?id=8735166755",Rt="http://www.roblox.com/asset/?id=8735166751",Up="http://www.roblox.com/asset/?id=8735166729"},
+    ["Black Cloudy Rain"]={Bk="http://www.roblox.com/asset/?id=149679669",Dn="http://www.roblox.com/asset/?id=149681979",Ft="http://www.roblox.com/asset/?id=149679690",Lf="http://www.roblox.com/asset/?id=149679709",Rt="http://www.roblox.com/asset/?id=149679722",Up="http://www.roblox.com/asset/?id=149680199"}
+}
+
+--// NAMETAG
+
+SettingsTab:CreateSection("NameTag Settings")
+
+getgenv().NameTagEnabled = false
+getgenv().NameTagBillboard = nil
+getgenv().CustomNameTag = "CertifiedHub"
+
+function RainbowText(label)
+    task.spawn(function()
+        local hue = 0
+        while label and label.Parent do
+            hue = (hue + 0.01) % 1
+            label.TextColor3 = Color3.fromHSV(hue, 1, 1)
+            task.wait(0.03)
+        end
+    end)
+end
+
+function RemoveNameTag()
+    if getgenv().NameTagBillboard then
+        getgenv().NameTagBillboard:Destroy()
+        getgenv().NameTagBillboard = nil
+    end
+end
+
+function CreateNameTag()
+    RemoveNameTag()
+
+    local char = player.Character or player.CharacterAdded:Wait()
+    local head = char:WaitForChild("Head", 5)
+    if not head then return end
+
+    local billboard = Instance.new("BillboardGui")
+    billboard.Name = "CustomRainbowTag"
+    billboard.Size = UDim2.new(0, 200, 0, 50)
+    billboard.StudsOffset = Vector3.new(0, 3, 0)
+    billboard.AlwaysOnTop = true
+    billboard.Parent = head
+
+    local text = Instance.new("TextButton")
+    text.Size = UDim2.new(1, 0, 1, 0)
+    text.BackgroundTransparency = 1
+    text.Text = getgenv().CustomNameTag
+    text.TextScaled = true
+    text.Font = Enum.Font.GothamBold
+    text.Parent = billboard
+
+    getgenv().NameTagBillboard = billboard
+    RainbowText(text)
+end
+
+SettingsTab:CreateInput({
+    Name = "Custom NameTag",
+    CurrentValue = "",
+    PlaceholderText = "Enter Custom Name",
+    RemoveTextAfterFocusLost = false,
+    Flag = "SettingsCustomNameTag",
+
+    Callback = function(Text)
+        if Text ~= "" then
+            getgenv().CustomNameTag = Text
+            if getgenv().NameTagEnabled then
+                CreateNameTag()
+            end
+        end
+    end,
+})
+
+SettingsTab:CreateToggle({
+    Name = "Enable Rainbow NameTag",
+    CurrentValue = false,
+    Flag = "SettingsRainbowTag",
+
+    Callback = function(Value)
+        getgenv().NameTagEnabled = Value
+
+        if Value then
+            CreateNameTag()
+        else
+            RemoveNameTag()
+        end
+    end,
+})
+
+--// AURAS
+
+SettingsTab:CreateSection("Custom Auras")
+
+getgenv().AuraEnabled = false
+getgenv().AuraType = "Godly"
+getgenv().CurrentAuraModel = nil
+getgenv().AuraEffects = {}
+
+function LoadAuraModel(id)
+    local success, result = pcall(function()
+        return game:GetObjects(id)[1]
+    end)
+
+    if success then
+        return result
+    end
+end
+
+function DisableAura()
+    for _, v in pairs(getgenv().AuraEffects) do
+        if v and v.Parent then
+            v:Destroy()
+        end
+    end
+    getgenv().AuraEffects = {}
+end
+
+function EnableAura(char)
+    DisableAura()
+    if not getgenv().CurrentAuraModel or not char then return end
+
+    local temp = getgenv().CurrentAuraModel:Clone()
+
+    for _, obj in pairs(temp:GetDescendants()) do
+        if not obj:IsA("BasePart") then
+            local clone = obj:Clone()
+            local target = char:FindFirstChild(obj.Parent and obj.Parent.Name)
+                or char:FindFirstChild("HumanoidRootPart")
+                or char:FindFirstChildWhichIsA("BasePart")
+
+            if target then
+                clone.Parent = target
+                table.insert(getgenv().AuraEffects, clone)
+            end
+        end
+    end
+
+    temp:Destroy()
+end
+
+function UpdateAura()
+    local id = getgenv().AuraModels[getgenv().AuraType]
+    if not id then return end
+
+    local model = LoadAuraModel(id)
+
+    if model then
+        getgenv().CurrentAuraModel = model
+
+        if getgenv().AuraEnabled and player.Character then
+            EnableAura(player.Character)
+        end
+    end
+end
+
+getgenv().AuraList = {}
+for name in pairs(getgenv().AuraModels) do
+    table.insert(getgenv().AuraList, name)
+end
+
+SettingsTab:CreateToggle({
+    Name = "Enable Aura",
+    CurrentValue = false,
+    Flag = "SettingsAuraToggle",
+
+    Callback = function(Value)
+        getgenv().AuraEnabled = Value
+
+        if Value then
+            UpdateAura()
+        else
+            DisableAura()
+        end
+    end,
+})
+
+SettingsTab:CreateDropdown({
+    Name = "Aura Type",
+    Options = getgenv().AuraList,
+    CurrentOption = {"Godly"},
+    Flag = "SettingsAuraType",
+
+    Callback = function(Option)
+        getgenv().AuraType = typeof(Option) == "table" and Option[1] or Option
+
+        if getgenv().AuraEnabled then
+            UpdateAura()
+        end
+    end,
+})
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+SettingsTab:CreateSection("Animations")
+
+getgenv().SelectedAnimation = "Irish Emote"
+getgenv().CurrentAnimationTrack = nil
+getgenv().AnimationPlaying = false
+
+getgenv().AnimationList = {
+    ["Irish Emote"] = "rbxassetid://3333432454",
+    ["Floss Emote"] = "rbxassetid://5917459365",
+    ["Zombie Emote"] = "rbxassetid://4210116953",
+    ["Fish Flop"] = "rbxassetid://5918726674",
+    ["Laugh"] = "rbxassetid://507770818",
+    ["Over Here"] = "rbxassetid://507770677",
+    ["Hello"] = "rbxassetid://507770239",
+    ["NBA Youngboy Stance"] = "rbxassetid://782841498",
+    ["Dance 1"] = "rbxassetid://507771019",
+    ["Dance 2"] = "rbxassetid://507776043",
+    ["Dance 3"] = "rbxassetid://507777268",
+    ["Moutain Clim"] = "rbxassetid://616156119",
+}
+
+getgenv().AnimationNames = {
+    "Irish Emote",
+    "Floss Emote",
+    "Zombie Emote",
+    "Fish Flop",
+    "Laugh",
+    "Over Here",
+    "Hello",
+    "NBA Youngboy Stance",
+    "Dance 1",
+    "Dance 2",
+    "Dance 3",
+    "Moutain Clim"
+}
+
+function GetAnimationHumanoid()
+    local character = player.Character or player.CharacterAdded:Wait()
+    return character:FindFirstChildOfClass("Humanoid")
+end
+
+function StopCurrentAnimation()
+    if getgenv().CurrentAnimationTrack then
+        pcall(function()
+            getgenv().CurrentAnimationTrack:Stop(0.15)
+            getgenv().CurrentAnimationTrack:Destroy()
+        end)
+
+        getgenv().CurrentAnimationTrack = nil
+    end
+end
+
+function StopOtherAnimations(humanoid)
+    for _, track in ipairs(humanoid:GetPlayingAnimationTracks()) do
+        pcall(function()
+            track:Stop(0.15)
+        end)
+    end
+end
+
+function PlaySelectedAnimation()
+    local humanoid = GetAnimationHumanoid()
+    if not humanoid then return end
+
+    local animId = getgenv().AnimationList[getgenv().SelectedAnimation]
+    if not animId then return end
+
+    StopCurrentAnimation()
+    StopOtherAnimations(humanoid)
+
+    local animator = humanoid:FindFirstChildOfClass("Animator")
+
+    if not animator then
+        animator = Instance.new("Animator")
+        animator.Parent = humanoid
+    end
+
+    local animation = Instance.new("Animation")
+    animation.AnimationId = animId
+
+    local success, track = pcall(function()
+        return animator:LoadAnimation(animation)
+    end)
+
+    if not success or not track then
+        return
+    end
+
+    track.Priority = Enum.AnimationPriority.Action
+    track.Looped = true
+    track:Play(0.15, 1, 1)
+
+    getgenv().CurrentAnimationTrack = track
+end
+
+SettingsTab:CreateDropdown({
+    Name = "Select Animation",
+    Options = getgenv().AnimationNames,
+    CurrentOption = {"Irish Emote"},
+    Flag = "SettingsAnimationDropdown",
+
+    Callback = function(option)
+        getgenv().SelectedAnimation =
+            typeof(option) == "table" and option[1] or option
+
+        if getgenv().AnimationPlaying then
+            PlaySelectedAnimation()
+        end
+    end,
+})
+
+SettingsTab:CreateToggle({
+    Name = "Play / Stop",
+    CurrentValue = false,
+    Flag = "SettingsPlayStopAnimation",
+
+    Callback = function(value)
+        getgenv().AnimationPlaying = value
+
+        if value then
+            PlaySelectedAnimation()
+        else
+            StopCurrentAnimation()
+        end
+    end,
+})
+
+player.CharacterAdded:Connect(function()
+    task.wait(1)
+
+    if getgenv().AnimationPlaying then
+        PlaySelectedAnimation()
+    else
+        StopCurrentAnimation()
+    end
+end)
+
+SettingsTab:CreateButton({
+   Name = "Jerk Off",
+   Callback = function()
+      task.spawn(function()
+         loadstring(game:HttpGet("https://pastefy.app/YZoglOyJ/raw"))()
+      end)
+   end,
+})
+
+--// RAINBOW NAMES + ESP
+
+SettingsTab:CreateSection("Rainbow ESP")
+
+getgenv().RainbowNamesEnabled = false
+getgenv().RainbowNameObjects = {}
+getgenv().RainbowNameHue = 0
+
+function CreateRainbowNameESP(plr)
+    if plr == LocalPlayer then return end
+
+    local function SetupCharacter(char)
+        local head = char:WaitForChild("Head", 5)
+        if not head then return end
+
+        if char:FindFirstChild("RainbowNameESP") then
+            char.RainbowNameESP:Destroy()
+        end
+
+        local billboard = Instance.new("BillboardGui")
+        billboard.Name = "RainbowNameESP"
+        billboard.Adornee = head
+        billboard.Size = UDim2.new(0, 200, 0, 50)
+        billboard.StudsOffset = Vector3.new(0, 2, 0)
+        billboard.AlwaysOnTop = true
+        billboard.Enabled = false
+        billboard.Parent = char
+
+        local text = Instance.new("TextLabel")
+        text.BackgroundTransparency = 1
+        text.Size = UDim2.new(1, 0, 1, 0)
+        text.Font = Enum.Font.SourceSansBold
+        text.TextScaled = true
+        text.TextStrokeTransparency = 0
+        text.Parent = billboard
+
+        getgenv().RainbowNameObjects[plr] = {Billboard = billboard, Label = text}
+    end
+
+    if plr.Character then SetupCharacter(plr.Character) end
+    plr.CharacterAdded:Connect(SetupCharacter)
+end
+
+for _, plr in ipairs(Players:GetPlayers()) do
+    CreateRainbowNameESP(plr)
+end
+Players.PlayerAdded:Connect(CreateRainbowNameESP)
+
+SettingsTab:CreateToggle({
+    Name = "Enable Rainbow Names",
+    CurrentValue = false,
+    Flag = "SettingsRainbowNameESP",
+
+    Callback = function(Value)
+        getgenv().RainbowNamesEnabled = Value
+    end,
+})
+
+getgenv().RainbowESPEnabled = false
+getgenv().RainbowHighlights = {}
+getgenv().RainbowESPHue = 0
+
+function AddRainbowHighlight(char)
+    if getgenv().RainbowHighlights[char] then return end
+
+    local h = Instance.new("Highlight")
+    h.Name = "RainbowESP"
+    h.FillTransparency = 0.4
+    h.OutlineTransparency = 1
+    h.Parent = char
+
+    getgenv().RainbowHighlights[char] = h
+end
+
+function RemoveRainbowHighlight(char)
+    if getgenv().RainbowHighlights[char] then
+        getgenv().RainbowHighlights[char]:Destroy()
+        getgenv().RainbowHighlights[char] = nil
+    end
+end
+
+function UpdateRainbowESP()
+    if getgenv().RainbowESPEnabled then
+        for _, plr in ipairs(Players:GetPlayers()) do
+            if plr ~= LocalPlayer and plr.Character then
+                AddRainbowHighlight(plr.Character)
+            end
+        end
+    else
+        for char in pairs(getgenv().RainbowHighlights) do
+            RemoveRainbowHighlight(char)
+        end
+    end
+end
+
+SettingsTab:CreateToggle({
+    Name = "Enable Rainbow ESP",
+    CurrentValue = false,
+    Flag = "SettingsRainbowESP",
+
+    Callback = function(Value)
+        getgenv().RainbowESPEnabled = Value
+        UpdateRainbowESP()
+    end,
+})
+
+--// RAINBOW SKELETON
+
+getgenv().SkeletonESP = false
+getgenv().SkeletonLines = {}
+getgenv().SkeletonHue = 0
+
+getgenv().SkeletonConnections = {
+    {"Head","UpperTorso"},{"UpperTorso","LowerTorso"},
+    {"UpperTorso","LeftUpperArm"},{"LeftUpperArm","LeftLowerArm"},{"LeftLowerArm","LeftHand"},
+    {"UpperTorso","RightUpperArm"},{"RightUpperArm","RightLowerArm"},{"RightLowerArm","RightHand"},
+    {"LowerTorso","LeftUpperLeg"},{"LeftUpperLeg","LeftLowerLeg"},{"LeftLowerLeg","LeftFoot"},
+    {"LowerTorso","RightUpperLeg"},{"RightUpperLeg","RightLowerLeg"},{"RightLowerLeg","RightFoot"},
+}
+
+function CreateSkeletonLine()
+    local line = Drawing.new("Line")
+    line.Thickness = 2
+    line.Visible = false
+    return line
+end
+
+function ClearSkeleton()
+    for _, lines in pairs(getgenv().SkeletonLines) do
+        for _, line in pairs(lines) do
+            if line then line:Remove() end
+        end
+    end
+    getgenv().SkeletonLines = {}
+end
+
+SettingsTab:CreateToggle({
+    Name = "Enable Rainbow Skeleton ESP",
+    CurrentValue = false,
+    Flag = "SettingsRainbowSkeletonESP",
+
+    Callback = function(Value)
+        getgenv().SkeletonESP = Value
+
+        if not Value then
+            ClearSkeleton()
+        end
+    end,
+})
+
+--// WORLD / THEMES
+
+SettingsTab:CreateSection("Custom Sky")
+
+getgenv().CurrentSkybox = "Bikini Bottom"
+getgenv().CustomSkyEnabled = false
+getgenv().SkyList = {}
+
+for k in pairs(getgenv().SkyboxAssets) do
+    table.insert(getgenv().SkyList, k)
+end
+
+table.sort(getgenv().SkyList)
+
+function ApplySettingsSkybox(name)
+    local sb = getgenv().SkyboxAssets[name]
+    if not sb then return end
+
+    local sky = Lighting:FindFirstChildOfClass("Sky") or Instance.new("Sky")
+    sky.Parent = Lighting
+    sky.SkyboxBk = sb.Bk
+    sky.SkyboxDn = sb.Dn
+    sky.SkyboxFt = sb.Ft
+    sky.SkyboxLf = sb.Lf
+    sky.SkyboxRt = sb.Rt
+    sky.SkyboxUp = sb.Up
+end
+
+function RestoreSettingsSkybox()
+    local sky = Lighting:FindFirstChildOfClass("Sky")
+    if sky then sky:Destroy() end
+end
+
+SettingsTab:CreateDropdown({
+    Name = "Select Sky",
+    Options = getgenv().SkyList,
+    CurrentOption = {getgenv().CurrentSkybox},
+    Flag = "SettingsSkyTheme",
+
+    Callback = function(Option)
+        getgenv().CurrentSkybox = typeof(Option) == "table" and Option[1] or Option
+        getgenv().CustomSkyEnabled = true
+        ApplySettingsSkybox(getgenv().CurrentSkybox)
+    end,
+})
+
+SettingsTab:CreateToggle({
+    Name = "Enable Custom Sky",
+    CurrentValue = false,
+    Flag = "SettingsCustomSkyToggle",
+
+    Callback = function(Value)
+        getgenv().CustomSkyEnabled = Value
+
+        if Value then
+            ApplySettingsSkybox(getgenv().CurrentSkybox)
+        else
+            RestoreSettingsSkybox()
+        end
+    end,
+})
+
+SettingsTab:CreateSection("Saturation Changer")
+
+local Lighting = game:GetService("Lighting")
+
+if not Lighting:FindFirstChild("ScorpioSaturation") then
+    local cc = Instance.new("ColorCorrectionEffect")
+    cc.Name = "ScorpioSaturation"
+    cc.Brightness = 0
+    cc.Contrast = 0
+    cc.Saturation = 0
+    cc.Parent = Lighting
+end
+
+getgenv().ColorCorrection = Lighting:FindFirstChild("ScorpioSaturation")
+getgenv().SaturationLevel = 100
+getgenv().SaturationEnabled = false
+
+SettingsTab:CreateToggle({
+    Name = "Enable Saturation",
+    CurrentValue = false,
+    Flag = "SaturationToggle",
+    Callback = function(Value)
+        getgenv().SaturationEnabled = Value
+
+        if Value then
+            getgenv().ColorCorrection.Saturation = getgenv().SaturationLevel / 100
+        else
+            getgenv().ColorCorrection.Saturation = 0
+        end
+    end
+})
+
+SettingsTab:CreateSlider({
+    Name = "Saturation Level",
+    Range = {0, 200},
+    Increment = 1,
+    Suffix = "%",
+    CurrentValue = 100,
+    Flag = "SaturationLevel",
+    Callback = function(Value)
+        getgenv().SaturationLevel = Value
+
+        if getgenv().SaturationEnabled then
+            getgenv().ColorCorrection.Saturation = Value / 100
+        end
+    end
+})
+
+SettingsTab:CreateSection("Nebula Eclipse")
+
+getgenv().NebulaEnabled = false
+getgenv().NebulaThemeColor = Color3.fromRGB(173,216,230)
+
+SettingsTab:CreateToggle({
+    Name = "Nebula Eclipse",
+    CurrentValue = false,
+    Flag = "SettingsNebulaTheme",
+
+    Callback = function(Value)
+        getgenv().NebulaEnabled = Value
+
+        if Value then
+            if not Lighting:FindFirstChild("NebulaBloom") then Instance.new("BloomEffect", Lighting).Name = "NebulaBloom" end
+            if not Lighting:FindFirstChild("NebulaColorCorrection") then Instance.new("ColorCorrectionEffect", Lighting).Name = "NebulaColorCorrection" end
+            if not Lighting:FindFirstChild("NebulaAtmosphere") then Instance.new("Atmosphere", Lighting).Name = "NebulaAtmosphere" end
+
+            Lighting.NebulaBloom.Intensity = 0.7
+            Lighting.NebulaBloom.Size = 24
+            Lighting.NebulaBloom.Threshold = 1
+
+            Lighting.NebulaColorCorrection.Saturation = 0.5
+            Lighting.NebulaColorCorrection.Contrast = 0.2
+            Lighting.NebulaColorCorrection.TintColor = getgenv().NebulaThemeColor
+
+            Lighting.NebulaAtmosphere.Density = 0.4
+            Lighting.NebulaAtmosphere.Offset = 0.25
+            Lighting.NebulaAtmosphere.Glare = 1
+            Lighting.NebulaAtmosphere.Haze = 2
+            Lighting.NebulaAtmosphere.Color = getgenv().NebulaThemeColor
+
+            Lighting.Ambient = getgenv().NebulaThemeColor
+            Lighting.OutdoorAmbient = getgenv().NebulaThemeColor
+            Lighting.FogColor = getgenv().NebulaThemeColor
+            Lighting.FogStart = 100
+            Lighting.FogEnd = 500
+        else
+            for _, v in ipairs({"NebulaBloom","NebulaColorCorrection","NebulaAtmosphere"}) do
+                local obj = Lighting:FindFirstChild(v)
+                if obj then obj:Destroy() end
+            end
+
+            Lighting.Ambient = getgenv().DefaultLighting.Ambient
+            Lighting.OutdoorAmbient = getgenv().DefaultLighting.OutdoorAmbient
+            Lighting.FogStart = getgenv().DefaultLighting.FogStart
+            Lighting.FogEnd = getgenv().DefaultLighting.FogEnd
+            Lighting.FogColor = getgenv().DefaultLighting.FogColor
+        end
+    end,
+})
+
+SettingsTab:CreateColorPicker({
+    Name = "Nebula Color",
+    Color = getgenv().NebulaThemeColor,
+    Flag = "SettingsNebulaColor",
+
+    Callback = function(Color)
+        getgenv().NebulaThemeColor = Color
+
+        if getgenv().NebulaEnabled then
+            Lighting.Ambient = Color
+            Lighting.OutdoorAmbient = Color
+            Lighting.FogColor = Color
+            if Lighting:FindFirstChild("NebulaColorCorrection") then Lighting.NebulaColorCorrection.TintColor = Color end
+            if Lighting:FindFirstChild("NebulaAtmosphere") then Lighting.NebulaAtmosphere.Color = Color end
+        end
+    end,
+})
+
+SettingsTab:CreateSection("Lighting & Time")
+
+getgenv().WorldTimeEnabled = false
+getgenv().WorldTimeValue = 12
+getgenv().FullBrightEnabled = false
+
+SettingsTab:CreateToggle({
+    Name = "Full Brightness",
+    CurrentValue = false,
+    Flag = "SettingsFullBrightToggle",
+
+    Callback = function(Value)
+        getgenv().FullBrightEnabled = Value
+
+        if not Value then
+            Lighting.Brightness = getgenv().DefaultLighting.Brightness
+            Lighting.GlobalShadows = getgenv().DefaultLighting.GlobalShadows
+            Lighting.OutdoorAmbient = getgenv().DefaultLighting.OutdoorAmbient
+            Lighting.ExposureCompensation = getgenv().DefaultLighting.ExposureCompensation
+        end
+    end,
+})
+
+SettingsTab:CreateToggle({
+    Name = "Enable Time Changer",
+    CurrentValue = false,
+    Flag = "SettingsTimeToggle",
+
+    Callback = function(Value)
+        getgenv().WorldTimeEnabled = Value
+        if not Value then Lighting.ClockTime = getgenv().DefaultLighting.ClockTime end
+    end,
+})
+
+SettingsTab:CreateSlider({
+    Name = "Time (0-24)",
+    Range = {0,24},
+    Increment = 0.1,
+    CurrentValue = 12,
+    Flag = "SettingsTimeSlider",
+
+    Callback = function(Value)
+        getgenv().WorldTimeValue = Value
+    end,
+})
+
+--// MAIN LOOP
+
+RunService.RenderStepped:Connect(function(dt)
+    getgenv().RainbowNameHue = (getgenv().RainbowNameHue + dt * 0.5) % 1
+    getgenv().RainbowESPHue = (getgenv().RainbowESPHue + dt * 0.2) % 1
+    getgenv().SkeletonHue = (getgenv().SkeletonHue + dt * 0.25) % 1
+
+    local nameColor = Color3.fromHSV(getgenv().RainbowNameHue, 1, 1)
+    local espColor = Color3.fromHSV(getgenv().RainbowESPHue, 1, 1)
+    local skeletonColor = Color3.fromHSV(getgenv().SkeletonHue, 1, 1)
+
+    for plr, esp in pairs(getgenv().RainbowNameObjects) do
+        if esp.Billboard and esp.Label then
+            if getgenv().RainbowNamesEnabled and plr.Character then
+                local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+                local root = plr.Character:FindFirstChild("HumanoidRootPart")
+
+                if hum and root then
+                    local dist = 0
+                    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                        dist = math.floor((root.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude)
+                    end
+
+                    esp.Label.Text = plr.Name .. " | " .. math.floor(hum.Health) .. " HP | " .. dist
+                    esp.Label.TextColor3 = nameColor
+                    esp.Billboard.Enabled = true
+                else
+                    esp.Billboard.Enabled = false
+                end
+            else
+                esp.Billboard.Enabled = false
+            end
+        end
+    end
+
+    if getgenv().RainbowESPEnabled then
+        for _, h in pairs(getgenv().RainbowHighlights) do
+            if h then h.FillColor = espColor end
+        end
+    end
+
+    if getgenv().SkeletonESP and Drawing then
+        local cam = workspace.CurrentCamera
+
+        for _, plr in ipairs(Players:GetPlayers()) do
+            if plr ~= LocalPlayer and plr.Character then
+                if not getgenv().SkeletonLines[plr] then
+                    getgenv().SkeletonLines[plr] = {}
+
+                    for i = 1, #getgenv().SkeletonConnections do
+                        getgenv().SkeletonLines[plr][i] = CreateSkeletonLine()
+                    end
+                end
+
+                for i, parts in ipairs(getgenv().SkeletonConnections) do
+                    local p1 = plr.Character:FindFirstChild(parts[1])
+                    local p2 = plr.Character:FindFirstChild(parts[2])
+                    local line = getgenv().SkeletonLines[plr][i]
+
+                    if p1 and p2 and line then
+                        local pos1, vis1 = cam:WorldToViewportPoint(p1.Position)
+                        local pos2, vis2 = cam:WorldToViewportPoint(p2.Position)
+
+                        if vis1 and vis2 then
+                            line.From = Vector2.new(pos1.X, pos1.Y)
+                            line.To = Vector2.new(pos2.X, pos2.Y)
+                            line.Color = skeletonColor
+                            line.Visible = true
+                        else
+                            line.Visible = false
+                        end
+                    elseif line then
+                        line.Visible = false
+                    end
+                end
+            end
+        end
+    end
+end)
+
+RunService.Heartbeat:Connect(function()
+    if getgenv().WorldTimeEnabled then
+        Lighting.ClockTime = getgenv().WorldTimeValue
+    end
+
+    if getgenv().FullBrightEnabled then
+        Lighting.Brightness = 3
+        Lighting.GlobalShadows = false
+        Lighting.OutdoorAmbient = Color3.new(1,1,1)
+        Lighting.ExposureCompensation = 0.3
+    end
+end)
+
+player.CharacterAdded:Connect(function(char)
+    task.wait(1)
+
+    if getgenv().NameTagEnabled then
+        CreateNameTag()
+    end
+
+    if getgenv().AuraEnabled then
+        EnableAura(char)
+    end
+end)
+
+Players.PlayerRemoving:Connect(function(plr)
+    getgenv().RainbowNameObjects[plr] = nil
+
+    if getgenv().SkeletonLines[plr] then
+        for _, line in pairs(getgenv().SkeletonLines[plr]) do
+            if line then line:Remove() end
+        end
+
+        getgenv().SkeletonLines[plr] = nil
+    end
+end)
